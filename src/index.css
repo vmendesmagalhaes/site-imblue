@@ -8,6 +8,12 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
+    color-scheme: light;
+
+    /* Perceptual color interpolation tokens (fallback empty for pre-2024 browsers) */
+    --in-oklab: ;
+    --in-oklch: ;
+
     /* imblue Maritime Theme - Deep Ocean Blues */
     --background: 0 0% 100%;
     --foreground: 210 60% 15%;
@@ -22,7 +28,7 @@ All colors MUST be HSL.
     --primary: 205 85% 35%;
     --primary-foreground: 0 0% 100%;
     --primary-light: 205 75% 50%;
-    --primary-dark: 205 90% 25%;
+    --primary-dark: 205 90% 22%;
 
     /* Secondary - Ocean Teal */
     --secondary: 195 70% 45%;
@@ -45,49 +51,69 @@ All colors MUST be HSL.
 
     --radius: 0.75rem;
 
-    /* Gradients */
-    --gradient-hero: linear-gradient(135deg, hsl(205 85% 35%) 0%, hsl(210 80% 25%) 100%);
-    --gradient-ocean: linear-gradient(180deg, hsl(195 70% 45%) 0%, hsl(205 85% 35%) 100%);
-    --gradient-subtle: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(200 40% 98%) 100%);
+    /* Gradients (perceptual oklab interpolation when supported) */
+    --gradient-hero: linear-gradient(135deg var(--in-oklab), hsl(205 90% 24% / 0.92) 0%, hsl(205 85% 35% / 0.82) 52%, hsl(195 75% 42% / 0.72) 100%);
+    --gradient-veil: linear-gradient(to top var(--in-oklab), hsl(205 90% 22% / 0.90) 0%, hsl(205 85% 35% / 0.52) 55%, hsl(195 70% 45% / 0.22) 100%);
+    --gradient-ocean: linear-gradient(180deg var(--in-oklab), hsl(195 70% 45%) 0%, hsl(205 85% 35%) 100%);
+    --gradient-subtle: linear-gradient(180deg var(--in-oklab), hsl(0 0% 100%) 0%, hsl(200 40% 98%) 100%);
 
-    /* Shadows */
-    --shadow-elegant: 0 10px 40px -10px hsl(205 85% 35% / 0.25);
+    /* Layered Shadows for realistic soft depth */
+    --shadow-elegant:
+      0 1px 2px hsl(205 85% 20% / 0.06),
+      0 6px 16px -4px hsl(205 85% 35% / 0.14),
+      0 18px 38px -12px hsl(205 85% 25% / 0.18);
     --shadow-glow: 0 0 50px hsl(190 80% 50% / 0.3);
 
     /* Animations */
     --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
+  @supports (background: linear-gradient(in oklab, white, black)) {
+    :root {
+      --in-oklab: in oklab;
+      --in-oklch: in oklch;
+    }
+  }
+
   .dark {
-    --background: 210 50% 8%;
-    --foreground: 0 0% 98%;
+    color-scheme: dark;
 
-    --card: 210 45% 12%;
-    --card-foreground: 0 0% 98%;
+    --background: 210 52% 8%;
+    --foreground: 204 45% 96%;
 
-    --popover: 210 45% 12%;
-    --popover-foreground: 0 0% 98%;
+    --card: 210 46% 12%;
+    --card-foreground: 204 45% 96%;
 
-    --primary: 205 75% 50%;
+    --popover: 210 46% 12%;
+    --popover-foreground: 204 45% 96%;
+
+    --primary: 205 78% 52%;
     --primary-foreground: 0 0% 100%;
-    --primary-light: 205 70% 60%;
-    --primary-dark: 205 80% 40%;
+    --primary-light: 205 75% 62%;
+    --primary-dark: 205 85% 20%;
 
-    --secondary: 195 65% 40%;
+    --secondary: 195 68% 46%;
     --secondary-foreground: 0 0% 100%;
 
-    --muted: 210 40% 20%;
-    --muted-foreground: 210 20% 70%;
+    --muted: 210 42% 17%;
+    --muted-foreground: 210 25% 72%;
 
-    --accent: 190 75% 45%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 190 78% 50%;
+    --accent-foreground: 210 52% 8%;
 
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 100%;
 
     --border: 210 35% 22%;
     --input: 210 35% 22%;
-    --ring: 205 75% 50%;
+    --ring: 205 78% 52%;
+
+    --gradient-hero: linear-gradient(135deg var(--in-oklab), hsl(210 65% 12% / 0.94) 0%, hsl(205 80% 26% / 0.84) 55%, hsl(195 72% 38% / 0.68) 100%);
+    --gradient-veil: linear-gradient(to top var(--in-oklab), hsl(210 65% 12% / 0.92) 0%, hsl(205 80% 26% / 0.58) 55%, hsl(195 72% 38% / 0.24) 100%);
+    --shadow-elegant:
+      0 1px 2px hsl(210 60% 4% / 0.35),
+      0 8px 20px -4px hsl(210 60% 4% / 0.45),
+      0 22px 44px -12px hsl(195 75% 45% / 0.14);
   }
 }
 
@@ -98,6 +124,7 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground;
+    line-height: 1.5;
   }
 
   h1,
@@ -112,6 +139,33 @@ All colors MUST be HSL.
 }
 
 @layer utilities {
+  .text-fluid-h1 {
+    font-size: clamp(2.125rem, 1.35rem + 2.6vw, 3.75rem);
+    line-height: 1.12;
+  }
+
+  .text-fluid-h2 {
+    font-size: clamp(1.75rem, 1.2rem + 1.8vw, 3rem);
+    line-height: 1.18;
+  }
+
+  .bg-hero-veil {
+    background-image: var(--gradient-hero);
+  }
+
+  .bg-photo-veil {
+    background-image: var(--gradient-veil);
+  }
+
+  .card-ocean {
+    border-color: color-mix(in oklab, hsl(var(--primary)) 16%, hsl(var(--border)));
+    box-shadow: var(--shadow-elegant);
+  }
+
+  .card-ocean:hover {
+    border-color: color-mix(in oklab, hsl(var(--accent)) 42%, hsl(var(--border)));
+  }
+
   @keyframes fade-in {
     from {
       opacity: 0;
@@ -125,11 +179,67 @@ All colors MUST be HSL.
 
   .animate-fade-in {
     @media (prefers-reduced-motion: no-preference) {
-      animation: fade-in 1s ease-out;
+      animation: fade-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
   }
 
   .transition-smooth {
     transition: var(--transition-smooth);
+  }
+
+  /* Scroll-Driven Reveal (compositor thread) */
+  @keyframes scroll-reveal-entry {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      .reveal-view {
+        animation: scroll-reveal-entry auto linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 32%;
+      }
+    }
+
+    @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+      @keyframes scroll-hint-out {
+        from {
+          opacity: 1;
+          transform: translate(-50%, 0);
+        }
+        to {
+          opacity: 0;
+          transform: translate(-50%, 10px);
+        }
+      }
+
+      .scroll-hint-fade {
+        animation: scroll-hint-out auto linear both;
+        animation-timeline: scroll(block root);
+        animation-range: 0px 140px;
+      }
+    }
+  }
+}
+
+/* View Transitions support */
+::view-transition-old(portfolio-hero),
+::view-transition-new(portfolio-hero) {
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }

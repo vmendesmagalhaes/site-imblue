@@ -34,7 +34,7 @@ export const Services = () => {
       <div className="container mx-auto px-4">
         <Reveal>
           <div className="text-center mb-10 md:mb-16">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-nunito font-extrabold text-foreground mb-4">
+            <h2 className="text-fluid-h2 font-nunito font-extrabold text-foreground mb-4">
               {t("services.heading")}
             </h2>
             <p className="text-base md:text-lg font-montserrat font-medium text-muted-foreground max-w-2xl mx-auto">
@@ -50,7 +50,7 @@ export const Services = () => {
               return (
                 <Card
                   key={index}
-                  className="group hover:shadow-elegant transition-all duration-300 md:hover:-translate-y-2 border-border"
+                  className="group card-ocean h-full transition-all duration-300 md:hover:-translate-y-1.5"
                 >
                   <CardContent className="p-6 md:p-8 space-y-4">
                     <div className={`${service.color} w-14 h-14 md:w-16 md:h-16 rounded-xl flex items-center justify-center transition-transform group-hover:scale-110`}>

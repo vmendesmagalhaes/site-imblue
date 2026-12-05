@@ -6,12 +6,18 @@ interface RevealProps {
   className?: string;
 }
 
+function supportsScrollViewTimeline(): boolean {
+  if (typeof CSS === "undefined" || typeof CSS.supports !== "function") return false;
+  return CSS.supports("(animation-timeline: view()) and (animation-range: entry)");
+}
+
 export const Reveal = ({ children, className }: RevealProps) => {
   const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(() => prefersReducedMotion());
+  const useNativeTimeline = supportsScrollViewTimeline();
+  const [visible, setVisible] = useState(() => prefersReducedMotion() || useNativeTimeline);
 
   useEffect(() => {
-    if (visible) return;
+    if (visible || useNativeTimeline) return;
     const node = ref.current;
     if (!node || typeof IntersectionObserver === "undefined") {
       setVisible(true);
@@ -30,14 +36,18 @@ export const Reveal = ({ children, className }: RevealProps) => {
 
     observer.observe(node);
     return () => observer.disconnect();
-  }, [visible]);
+  }, [visible, useNativeTimeline]);
 
   return (
     <div
       ref={ref}
       className={cn(
-        "transition-all duration-700 ease-out motion-reduce:transition-none",
-        visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5",
+        useNativeTimeline
+          ? "reveal-view"
+          : cn(
+              "transition-all duration-700 ease-out motion-reduce:transition-none",
+              visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"
+            ),
         className
       )}
     >

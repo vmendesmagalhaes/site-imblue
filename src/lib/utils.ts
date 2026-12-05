@@ -15,3 +15,23 @@ export function scrollToSection(id: string): void {
   if (!element) return;
   element.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth" });
 }
+
+export function runViewTransition(update: () => void): void {
+  if (
+    typeof document === "undefined" ||
+    !("startViewTransition" in document) ||
+    prefersReducedMotion()
+  ) {
+    update();
+    return;
+  }
+
+  const transition = (
+    document as Document & { startViewTransition: (cb: () => void) => { finished: Promise<void> } }
+  ).startViewTransition(update);
+
+  transition.finished.finally(() => {
+    const main = document.getElementById("main-content");
+    main?.focus({ preventScroll: true });
+  });
+}

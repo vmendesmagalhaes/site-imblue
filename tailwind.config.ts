@@ -21,7 +21,7 @@ export default {
       fontFamily: {
         'sans': ['Lato', 'sans-serif'],
         'nunito': ['Nunito', 'sans-serif'],
-        'montserrat': ['Montserrat', 'sans-serif'],
+        'montserrat': ['Lato', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -32,6 +32,8 @@ export default {
         primary: {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",
+          light: "hsl(var(--primary-light))",
+          dark: "hsl(var(--primary-dark))",
         },
         secondary: {
           DEFAULT: "hsl(var(--secondary))",

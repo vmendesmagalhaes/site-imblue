@@ -1,38 +1,89 @@
-import { Link } from "react-router-dom";
+import { useState, type MouseEvent } from "react";
+import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Ship, Warehouse } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { scrollToSection } from "@/lib/utils";
+import { cn, runViewTransition, scrollToSection } from "@/lib/utils";
 import portOperations from "@/assets/port-operations.jpg";
 import portOperationsWebp from "@/assets/port-operations.webp";
 import soyTrucks from "@/assets/soy-trucks.jpg";
 import soyTrucksWebp from "@/assets/soy-trucks.webp";
 import { Reveal } from "./Reveal";
 
+type ProductKey = "portOps" | "yardMgmt";
+
 export const PortfolioSection = () => {
   const { t } = useTranslation();
+  const navigate = useNavigate();
+  const [activeProduct, setActiveProduct] = useState<ProductKey>("portOps");
 
-  const portOpsPillars = [
-    { label: t("portfolio.portOps.whoForLabel"), text: t("portfolio.portOps.whoForText"), accent: "border-t-primary" },
-    { label: t("portfolio.portOps.connectsLabel"), text: t("portfolio.portOps.connectsText"), accent: "border-t-secondary" },
-    { label: t("portfolio.portOps.autonomousLabel"), text: t("portfolio.portOps.autonomousText"), accent: "border-t-accent" },
-    { label: t("portfolio.portOps.painLabel"), text: t("portfolio.portOps.painText"), accent: "border-t-primary" },
-  ];
+  const products: Record<
+    ProductKey,
+    {
+      tabLabel: string;
+      icon: typeof Ship;
+      badge: string;
+      badgeClass: string;
+      title: string;
+      image: string;
+      imageWebp: string;
+      imageAlt: string;
+      pillars: { label: string; text: string; accent: string }[];
+    }
+  > = {
+    portOps: {
+      tabLabel: t("portfolio.portOps.tabLabel"),
+      icon: Ship,
+      badge: t("portfolio.portOps.badge"),
+      badgeClass: "bg-secondary/95 text-secondary-foreground",
+      title: t("portfolio.portOps.title"),
+      image: portOperations,
+      imageWebp: portOperationsWebp,
+      imageAlt: t("portfolio.portOps.imageAlt"),
+      pillars: [
+        { label: t("portfolio.portOps.whoForLabel"), text: t("portfolio.portOps.whoForText"), accent: "border-t-primary" },
+        { label: t("portfolio.portOps.connectsLabel"), text: t("portfolio.portOps.connectsText"), accent: "border-t-secondary" },
+        { label: t("portfolio.portOps.autonomousLabel"), text: t("portfolio.portOps.autonomousText"), accent: "border-t-accent" },
+        { label: t("portfolio.portOps.painLabel"), text: t("portfolio.portOps.painText"), accent: "border-t-primary" },
+      ],
+    },
+    yardMgmt: {
+      tabLabel: t("portfolio.yardMgmt.tabLabel"),
+      icon: Warehouse,
+      badge: t("portfolio.yardMgmt.badge"),
+      badgeClass: "bg-accent/95 text-accent-foreground",
+      title: t("portfolio.yardMgmt.title"),
+      image: soyTrucks,
+      imageWebp: soyTrucksWebp,
+      imageAlt: t("portfolio.yardMgmt.imageAlt"),
+      pillars: [
+        { label: t("portfolio.yardMgmt.whoForLabel"), text: t("portfolio.yardMgmt.whoForText"), accent: "border-t-primary" },
+        { label: t("portfolio.yardMgmt.connectsLabel"), text: t("portfolio.yardMgmt.connectsText"), accent: "border-t-secondary" },
+        { label: t("portfolio.yardMgmt.autonomousLabel"), text: t("portfolio.yardMgmt.autonomousText"), accent: "border-t-accent" },
+        { label: t("portfolio.yardMgmt.painLabel"), text: t("portfolio.yardMgmt.painText"), accent: "border-t-primary" },
+      ],
+    },
+  };
 
-  const yardMgmtPillars = [
-    { label: t("portfolio.yardMgmt.whoForLabel"), text: t("portfolio.yardMgmt.whoForText"), accent: "border-t-primary" },
-    { label: t("portfolio.yardMgmt.connectsLabel"), text: t("portfolio.yardMgmt.connectsText"), accent: "border-t-secondary" },
-    { label: t("portfolio.yardMgmt.autonomousLabel"), text: t("portfolio.yardMgmt.autonomousText"), accent: "border-t-accent" },
-    { label: t("portfolio.yardMgmt.painLabel"), text: t("portfolio.yardMgmt.painText"), accent: "border-t-primary" },
-  ];
+  const current = products[activeProduct];
+
+  const handleTabChange = (key: ProductKey) => {
+    if (key === activeProduct) return;
+    setActiveProduct(key);
+  };
+
+  const handleExploreClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault();
+    runViewTransition(() => navigate("/portfolio"));
+  };
 
   return (
     <section id="portfolio" className="scroll-mt-20 py-14 md:py-24 bg-muted/30">
       <div className="container mx-auto px-4">
         <div className="max-w-6xl mx-auto">
           <Reveal>
-            <div className="text-center mb-10 md:mb-16">
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-nunito font-extrabold mb-4 text-foreground">
+            <div className="text-center mb-8 md:mb-12">
+              <h2 className="text-fluid-h2 font-nunito font-extrabold mb-4 text-foreground">
                 {t("portfolio.title")}
               </h2>
               <p className="text-base sm:text-lg md:text-xl font-montserrat font-medium text-muted-foreground max-w-3xl mx-auto">
@@ -41,63 +92,61 @@ export const PortfolioSection = () => {
             </div>
           </Reveal>
 
-          {/* Software 1: Port Operations Software */}
+          {/* Product Selector Tabs */}
           <Reveal>
-            <div className="mb-10 md:mb-16 rounded-2xl bg-card border border-border shadow-elegant overflow-hidden">
-              <div className="relative w-full h-56 sm:h-64 md:h-80 overflow-hidden">
-                <picture>
-                  <source srcSet={portOperationsWebp} type="image/webp" />
-                  <img
-                    src={portOperations}
-                    alt={t("portfolio.portOps.imageAlt")}
-                    width={1280}
-                    height={720}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover"
-                  />
-                </picture>
-                <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/50 to-primary/20" />
-                <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6">
-                  <span className="inline-block rounded-full bg-secondary/95 px-4 py-1 text-xs md:text-sm font-semibold text-secondary-foreground shadow-sm">
-                    {t("portfolio.portOps.badge")}
-                  </span>
-                </div>
-              </div>
-
-              <div className="p-5 sm:p-6 md:p-10 space-y-6">
-                <h3 className="text-2xl md:text-3xl font-nunito font-extrabold text-foreground">
-                  {t("portfolio.portOps.title")}
-                </h3>
-
-                <div className="grid md:grid-cols-2 gap-4 md:gap-5">
-                  {portOpsPillars.map((pillar, index) => (
-                    <div
-                      key={index}
-                      className={`rounded-xl bg-muted/40 border border-border/70 border-t-4 ${pillar.accent} p-4 sm:p-5 space-y-2`}
+            <div className="flex justify-center mb-8">
+              <div
+                role="tablist"
+                aria-label={t("portfolio.title")}
+                className="inline-flex flex-wrap justify-center gap-1.5 p-1.5 rounded-xl bg-card border border-border shadow-sm"
+              >
+                {(Object.keys(products) as ProductKey[]).map((key) => {
+                  const item = products[key];
+                  const Icon = item.icon;
+                  const isSelected = activeProduct === key;
+                  return (
+                    <button
+                      key={key}
+                      type="button"
+                      role="tab"
+                      id={`tab-${key}`}
+                      aria-selected={isSelected}
+                      aria-controls={`panel-${key}`}
+                      onClick={() => handleTabChange(key)}
+                      className={cn(
+                        "inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                        isSelected
+                          ? "bg-primary text-primary-foreground shadow-sm"
+                          : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
+                      )}
                     >
-                      <h4 className="text-sm font-bold tracking-wide text-primary">
-                        {pillar.label}
-                      </h4>
-                      <p className="text-sm md:text-base text-foreground/90 leading-relaxed">
-                        {pillar.text}
-                      </p>
-                    </div>
-                  ))}
-                </div>
+                      <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      <span>{item.tabLabel}</span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </Reveal>
 
-          {/* Software 2: Yard, Warehouse, Scale & Grain Receiving Terminal Software */}
+          {/* Asymmetric Unified Product Showcase */}
           <Reveal>
-            <div className="mb-10 md:mb-14 rounded-2xl bg-card border border-border shadow-elegant overflow-hidden">
-              <div className="relative w-full h-56 sm:h-64 md:h-80 overflow-hidden">
-                <picture>
-                  <source srcSet={soyTrucksWebp} type="image/webp" />
+            <div
+              role="tabpanel"
+              id={`panel-${activeProduct}`}
+              aria-labelledby={`tab-${activeProduct}`}
+              className="mb-10 md:mb-12 rounded-2xl bg-card border card-ocean overflow-hidden grid lg:grid-cols-12"
+            >
+              {/* Left: Photo with intentional Blue Veil */}
+              <div
+                className="lg:col-span-5 relative min-h-[260px] sm:min-h-[320px] lg:min-h-full overflow-hidden flex flex-col justify-end"
+                style={{ viewTransitionName: "portfolio-hero" }}
+              >
+                <picture className="absolute inset-0">
+                  <source srcSet={current.imageWebp} type="image/webp" />
                   <img
-                    src={soyTrucks}
-                    alt={t("portfolio.yardMgmt.imageAlt")}
+                    src={current.image}
+                    alt={current.imageAlt}
                     width={1280}
                     height={720}
                     loading="lazy"
@@ -105,21 +154,26 @@ export const PortfolioSection = () => {
                     className="w-full h-full object-cover"
                   />
                 </picture>
-                <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/50 to-primary/20" />
-                <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6">
-                  <span className="inline-block rounded-full bg-accent/95 px-4 py-1 text-xs md:text-sm font-semibold text-accent-foreground shadow-sm">
-                    {t("portfolio.yardMgmt.badge")}
+                <div className="absolute inset-0 bg-photo-veil" />
+                <div className="relative z-10 p-6 sm:p-8 space-y-3">
+                  <span
+                    className={cn(
+                      "inline-block rounded-full px-3.5 py-1 text-xs font-semibold shadow-sm",
+                      current.badgeClass
+                    )}
+                  >
+                    {current.badge}
                   </span>
+                  <h3 className="text-2xl md:text-3xl font-nunito font-extrabold text-white leading-tight">
+                    {current.title}
+                  </h3>
                 </div>
               </div>
 
-              <div className="p-5 sm:p-6 md:p-10 space-y-6">
-                <h3 className="text-2xl md:text-3xl font-nunito font-extrabold text-foreground">
-                  {t("portfolio.yardMgmt.title")}
-                </h3>
-
-                <div className="grid md:grid-cols-2 gap-4 md:gap-5">
-                  {yardMgmtPillars.map((pillar, index) => (
+              {/* Right: 4 Pillars */}
+              <div className="lg:col-span-7 p-5 sm:p-6 md:p-8 flex flex-col justify-center">
+                <div className="grid sm:grid-cols-2 gap-4">
+                  {current.pillars.map((pillar, index) => (
                     <div
                       key={index}
                       className={`rounded-xl bg-muted/40 border border-border/70 border-t-4 ${pillar.accent} p-4 sm:p-5 space-y-2`}
@@ -140,10 +194,10 @@ export const PortfolioSection = () => {
           {/* Explore Full Modules CTA */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Button asChild size="lg" className="w-full sm:w-auto group shadow-elegant">
-              <Link to="/portfolio">
+              <a href="/portfolio" onClick={handleExploreClick}>
                 {t("portfolio.exploreButton")}
                 <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
-              </Link>
+              </a>
             </Button>
             <Button
               size="lg"

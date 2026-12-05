@@ -16,7 +16,7 @@ export const About = () => {
       <div className="container mx-auto px-4">
         <Reveal>
           <div className="text-center mb-10 md:mb-16">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-nunito font-extrabold text-foreground mb-4">
+            <h2 className="text-fluid-h2 font-nunito font-extrabold text-foreground mb-4">
               {t("about.heading")}
             </h2>
             <p className="text-lg md:text-xl font-montserrat font-medium text-primary">{t("about.subheading")}</p>
@@ -26,8 +26,7 @@ export const About = () => {
         <Reveal>
           <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-start max-w-6xl mx-auto mb-12 md:mb-16">
             {/* Image */}
-            <div className="relative">
-              <div className="absolute inset-0 bg-gradient-ocean rounded-2xl blur-3xl opacity-20" />
+            <div className="relative rounded-2xl overflow-hidden card-ocean border">
               <picture>
                 <source srcSet={portTechImageWebp} type="image/webp" />
                 <img
@@ -37,9 +36,10 @@ export const About = () => {
                   height={900}
                   loading="lazy"
                   decoding="async"
-                  className="relative rounded-2xl shadow-elegant w-full h-auto aspect-video object-cover"
+                  className="w-full h-auto aspect-video object-cover"
                 />
               </picture>
+              <div aria-hidden="true" className="absolute inset-0 bg-photo-veil opacity-45 pointer-events-none" />
             </div>
 
             {/* Content */}
@@ -106,7 +106,7 @@ export const About = () => {
                 {t("about.mapSubtitle")}
               </p>
             </div>
-            <div className="bg-card rounded-2xl shadow-elegant p-3 sm:p-6 md:p-8">
+            <div className="bg-card rounded-2xl border card-ocean p-3 sm:p-6 md:p-8">
               <div className="w-full h-[340px] sm:h-[460px] md:h-[600px] rounded-xl overflow-hidden">
                 <Suspense
                   fallback={

@@ -16,7 +16,7 @@
     "imageAlt": "Operações portuárias",
     "titlePrefix": "Softwares para portos e ",
     "titleHighlight": "armazéns",
-    "subtitle": "Operação portuária e gestão autônoma de pátio, balanças e armazéns.",
+    "subtitle": "Operação portuária e gestão autônoma de pátio, balanças e armazéns",
     "viewServices": "Conhecer",
     "getInTouch": "Falar com especialista"
   },
@@ -37,7 +37,7 @@
   },
   "services": {
     "heading": "Soluções",
-    "subheading": "O que entregamos junto com o software.",
+    "subheading": "O que entregamos junto com o software",
     "customTitle": "Desenvolvimento sob medida",
     "customDesc": "Telas, regras e relatórios feitos para a sua operação.",
     "integrationTitle": "Conectado ao campo",
@@ -49,9 +49,10 @@
     "pageTitle": "Nossos softwares | imblue",
     "pageDescription": "Sistemas sob medida da imblue para operação portuária, pátio, armazéns, balanças e terminais de recebimento de grãos e fertilizantes.",
     "title": "Nossos softwares",
-    "subtitle": "Dois sistemas sob medida: um para operação portuária e outro para pátio, armazéns e recebimento de grãos.",
+    "subtitle": "Dois sistemas sob medida: um para operação portuária e outro para pátio, armazéns e recebimento de grãos",
     "exploreButton": "Ver módulos",
     "portOps": {
+      "tabLabel": "Operação portuária",
       "badge": "ETA automático pela posição real do navio",
       "imageAlt": "Operações portuárias no Porto de Rio Grande",
       "title": "Software de operação portuária",
@@ -65,6 +66,7 @@
       "painText": "Sem previsão manual de chegada, berço ocioso ou planilhas."
     },
     "yardMgmt": {
+      "tabLabel": "Armazenagem",
       "badge": "1º agendamento de cargas do Brasil — operação autônoma",
       "imageAlt": "Caminhões descarregando grãos em terminal",
       "title": "Software de gestão de pátio, armazéns, balanças e terminais de recebimento de grãos",
@@ -78,9 +80,9 @@
       "painText": "Acaba com filas de caminhões, gargalos na portaria e erros manuais de pesagem."
     },
     "portOpsTitle": "Software de operação portuária",
-    "portOpsSubtitle": "Módulos sob medida para atracações, equipamentos e produtividade em portos.",
+    "portOpsSubtitle": "Módulos sob medida para atracações, equipamentos e produtividade em portos",
     "productMgmtTitle": "Software de gestão de pátio, armazéns, balanças e terminais de recebimento de grãos",
-    "productMgmtSubtitle": "Módulos para agendamento, portaria autônoma, balanças, silos e armazéns.",
+    "productMgmtSubtitle": "Módulos para agendamento, portaria autônoma, balanças, silos e armazéns",
     "commercialTitle": "Ferramentas comerciais",
     "commercialDescFull": "Contratos, tabelas de preço e faturamento adaptados às regras de grãos e fertilizantes.",
     "shipLineupTitle": "Lineup de navios e ETA automático",
@@ -100,7 +102,7 @@
     "transfersTitle": "Transferências e movimentações internas",
     "transfersDesc": "Rastreabilidade entre silos, armazéns, moegas e expedição com registro automático.",
     "ctaTitle": "Quer ver funcionando na sua operação?",
-    "ctaSubtitle": "Conversamos sobre a sua operação e montamos o software para o seu porto, terminal ou armazém.",
+    "ctaSubtitle": "Conversamos sobre a sua operação e montamos o software para o seu porto, terminal ou armazém",
     "ctaButton": "Falar com especialista"
   },
   "contact": {

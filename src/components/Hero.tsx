@@ -19,18 +19,18 @@ export const Hero = () => {
             alt={t("hero.imageAlt")}
             width={1920}
             height={1080}
-            fetchPriority="high"
+            {...({ fetchpriority: "high" } as Record<string, string>)}
             decoding="sync"
             className="w-full h-full object-cover"
           />
         </picture>
-        <div className="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/85 to-primary/75" />
+        <div className="absolute inset-0 bg-hero-veil" />
       </div>
 
       {/* Content */}
       <div className="container mx-auto px-4 z-10 text-center pt-24 pb-16">
         <div className="max-w-4xl mx-auto space-y-6 md:space-y-8 animate-fade-in">
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-nunito font-extrabold text-primary-foreground leading-tight">
+          <h1 className="text-fluid-h1 font-nunito font-extrabold text-primary-foreground leading-tight">
             {t("hero.titlePrefix")}
             <span className="text-sky-200">{t("hero.titleHighlight")}</span>
           </h1>
@@ -64,10 +64,10 @@ export const Hero = () => {
       {/* Scroll Indicator */}
       <div
         aria-hidden="true"
-        className="hidden sm:block absolute bottom-8 left-1/2 transform -translate-x-1/2 z-10 motion-safe:animate-bounce"
+        className="hidden sm:block absolute bottom-8 left-1/2 -translate-x-1/2 z-10 scroll-hint-fade"
       >
         <div className="w-6 h-10 border-2 border-primary-foreground/50 rounded-full flex items-start justify-center p-2">
-          <div className="w-1 h-3 bg-primary-foreground/50 rounded-full" />
+          <div className="w-1 h-3 bg-primary-foreground/60 rounded-full" />
         </div>
       </div>
     </section>

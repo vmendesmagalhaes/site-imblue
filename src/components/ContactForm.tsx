@@ -106,7 +106,7 @@ export const ContactForm = () => {
       <div className="container mx-auto px-4">
         <Reveal>
           <div className="text-center mb-10 md:mb-16">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-nunito font-extrabold text-foreground mb-4">
+            <h2 className="text-fluid-h2 font-nunito font-extrabold text-foreground mb-4">
               {t("contact.heading")}
             </h2>
             <p className="text-base md:text-lg font-montserrat font-medium text-primary">
@@ -118,7 +118,7 @@ export const ContactForm = () => {
         <Reveal>
           <div className="grid md:grid-cols-2 gap-8 md:gap-12 max-w-6xl mx-auto">
             {/* Contact Form */}
-            <div className="bg-card rounded-2xl shadow-elegant p-6 sm:p-8">
+            <div className="bg-card rounded-2xl border card-ocean p-6 sm:p-8">
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
                 <FormField

@@ -16,7 +16,7 @@
     "imageAlt": "Port Operations",
     "titlePrefix": "Software for ports and ",
     "titleHighlight": "warehouses",
-    "subtitle": "Port operations and autonomous yard, scale, and warehouse management.",
+    "subtitle": "Port operations and autonomous yard, scale, and warehouse management",
     "viewServices": "Explore",
     "getInTouch": "Talk to a specialist"
   },
@@ -37,7 +37,7 @@
   },
   "services": {
     "heading": "Solutions",
-    "subheading": "What we deliver alongside the software.",
+    "subheading": "What we deliver alongside the software",
     "customTitle": "Custom development",
     "customDesc": "Screens, rules, and reports built for your operation.",
     "integrationTitle": "Connected to the field",
@@ -49,9 +49,10 @@
     "pageTitle": "Our software | imblue",
     "pageDescription": "Custom-built imblue systems for port operations, yards, warehouses, scales, and grain and fertilizer receiving terminals.",
     "title": "Our software",
-    "subtitle": "Two custom-built systems: one for port operations and one for yards, warehouses, and grain receiving.",
+    "subtitle": "Two custom-built systems: one for port operations and one for yards, warehouses, and grain receiving",
     "exploreButton": "View modules",
     "portOps": {
+      "tabLabel": "Port operations",
       "badge": "Automatic ETA from real vessel position",
       "imageAlt": "Port operations at Porto de Rio Grande",
       "title": "Port operations software",
@@ -65,6 +66,7 @@
       "painText": "No manual arrival estimates, idle berths, or spreadsheets."
     },
     "yardMgmt": {
+      "tabLabel": "Warehousing",
       "badge": "Brazil's 1st cargo scheduling — autonomous operation",
       "imageAlt": "Trucks unloading grain at terminal",
       "title": "Yard, warehouse, scale, and grain receiving terminal management software",
@@ -78,9 +80,9 @@
       "painText": "Eliminates truck queues, gate bottlenecks, and manual weighing errors."
     },
     "portOpsTitle": "Port operations software",
-    "portOpsSubtitle": "Custom modules for berthing, equipment, and port productivity.",
+    "portOpsSubtitle": "Custom modules for berthing, equipment, and port productivity",
     "productMgmtTitle": "Yard, warehouse, scale, and grain receiving terminal management software",
-    "productMgmtSubtitle": "Modules for scheduling, autonomous gates, scales, silos, and warehouses.",
+    "productMgmtSubtitle": "Modules for scheduling, autonomous gates, scales, silos, and warehouses",
     "commercialTitle": "Commercial tools",
     "commercialDescFull": "Contracts, pricing tables, and billing adapted to grain and fertilizer rules.",
     "shipLineupTitle": "Ship lineup and automatic ETA",
@@ -100,7 +102,7 @@
     "transfersTitle": "Internal transfers and movements",
     "transfersDesc": "Traceability across silos, warehouses, hoppers, and shipping with automated logging.",
     "ctaTitle": "Want to see it in your operation?",
-    "ctaSubtitle": "Let's discuss your operation and build software for your port, terminal, or warehouse.",
+    "ctaSubtitle": "Let's discuss your operation and build software for your port, terminal, or warehouse",
     "ctaButton": "Talk to a specialist"
   },
   "contact": {

@@ -47,7 +47,7 @@ const Portfolio = () => {
         <section className="pt-32 pb-12 bg-gradient-to-b from-muted to-background">
           <div className="container mx-auto px-4">
             <div className="max-w-3xl mx-auto text-center animate-fade-in">
-              <h1 className="text-4xl md:text-5xl font-nunito font-extrabold mb-6 text-foreground">
+              <h1 className="text-fluid-h1 font-nunito font-extrabold mb-6 text-foreground">
                 {t("portfolio.title")}
               </h1>
               <p className="text-xl font-montserrat font-medium text-muted-foreground">
@@ -62,7 +62,10 @@ const Portfolio = () => {
           <div className="container mx-auto px-4">
             <div className="max-w-6xl mx-auto">
               <div className="mb-10 animate-fade-in">
-                <div className="relative w-full h-56 sm:h-72 md:h-[420px] rounded-2xl shadow-lg mb-8 overflow-hidden">
+                <div
+                  className="relative w-full h-56 sm:h-72 md:h-[420px] rounded-2xl card-ocean border mb-8 overflow-hidden"
+                  style={{ viewTransitionName: "portfolio-hero" }}
+                >
                   <picture>
                     <source srcSet={portOperationsWebp} type="image/webp" />
                     <img
@@ -75,7 +78,7 @@ const Portfolio = () => {
                       className="w-full h-full object-cover"
                     />
                   </picture>
-                  <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/50 to-primary/20" />
+                  <div className="absolute inset-0 bg-photo-veil" />
                   <div className="absolute bottom-6 left-6 right-6">
                     <span className="inline-block rounded-full bg-secondary/95 px-4 py-1 text-xs md:text-sm font-semibold text-secondary-foreground shadow-sm">
                       {t("portfolio.portOps.badge")}

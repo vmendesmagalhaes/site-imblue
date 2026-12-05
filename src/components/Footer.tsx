@@ -5,7 +5,7 @@ export const Footer = () => {
   const { t } = useTranslation();
 
   return (
-    <footer className="bg-primary text-primary-foreground py-8">
+    <footer className="bg-primary-dark text-white py-8">
       <div className="container mx-auto px-4">
         <div className="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0">
           <div className="flex items-center space-x-3">
@@ -19,11 +19,11 @@ export const Footer = () => {
             <span className="font-semibold text-xl">imblue</span>
           </div>
 
-            <p className="text-primary-foreground/80 text-sm text-center">
-              {t("footer.copyright", { year: new Date().getFullYear() })}
-            </p>
+          <p className="text-white/80 text-sm text-center">
+            {t("footer.copyright", { year: new Date().getFullYear() })}
+          </p>
 
-          <div className="text-sm text-primary-foreground/80">
+          <div className="text-sm text-white/80">
             {t("footer.location")}
           </div>
         </div>

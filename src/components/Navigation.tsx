@@ -3,18 +3,29 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Menu, X } from "lucide-react";
 import logo from "@/assets/logo-full.png";
-import { cn, scrollToSection } from "@/lib/utils";
+import { cn, runViewTransition, scrollToSection } from "@/lib/utils";
 import { LanguageSelector } from "./LanguageSelector";
+import { ThemeToggle } from "./ThemeToggle";
 
 const SECTION_IDS = ["home", "about", "services", "portfolio", "contact"] as const;
 
 export const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("home");
   const navRef = useRef<HTMLElement>(null);
   const { t } = useTranslation();
   const location = useLocation();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    const onScroll = () => {
+      setIsScrolled(window.scrollY > 36);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     if (location.pathname !== "/") {
@@ -73,8 +84,10 @@ export const Navigation = () => {
       return;
     }
 
-    navigate(`/#${id}`);
+    runViewTransition(() => navigate(`/#${id}`));
   };
+
+  const isOverHero = location.pathname === "/" && !isScrolled && !isOpen;
 
   const links = [
     { id: "home", label: t("nav.home") },
@@ -96,21 +109,40 @@ export const Navigation = () => {
       <nav
         ref={navRef}
         aria-label={t("nav.primaryLabel")}
-        className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-md border-b border-border shadow-sm"
+        className={cn(
+          "fixed top-0 left-0 right-0 z-50 transition-[background-color,border-color,box-shadow] duration-300 border-b",
+          isOverHero
+            ? "bg-primary-dark/25 backdrop-blur-md border-white/15 text-white"
+            : "bg-background/90 backdrop-blur-lg border-border shadow-sm text-foreground"
+        )}
       >
         <div className="container mx-auto px-4">
-          <div className="flex items-center justify-between h-20">
+          <div
+            className={cn(
+              "flex items-center justify-between transition-[height] duration-300",
+              isOverHero ? "h-20" : "h-16"
+            )}
+          >
             <a
               href="/#home"
               onClick={(e) => handleNavClick(e, "home")}
               aria-label={t("nav.homeAria")}
               className="flex items-center space-x-2 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              <img src={logo} alt="imblue" className="h-14 sm:h-16 w-auto" width={360} height={143} />
+              <img
+                src={logo}
+                alt="imblue"
+                className={cn(
+                  "w-auto transition-all duration-300",
+                  isOverHero ? "h-14 sm:h-16 brightness-0 invert" : "h-11 sm:h-12 dark:brightness-0 dark:invert"
+                )}
+                width={360}
+                height={143}
+              />
             </a>
 
             {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center space-x-8">
+            <div className="hidden md:flex items-center space-x-7">
               {links.map((link) => {
                 const isActive = activeSection === link.id;
                 return (
@@ -121,19 +153,29 @@ export const Navigation = () => {
                     aria-current={isActive ? "true" : undefined}
                     className={cn(
                       "transition-colors font-medium rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-                      isActive ? "text-primary font-semibold" : "text-foreground hover:text-primary"
+                      isOverHero
+                        ? isActive
+                          ? "text-sky-200 font-semibold"
+                          : "text-white/90 hover:text-white"
+                        : isActive
+                          ? "text-primary font-semibold"
+                          : "text-foreground hover:text-primary"
                     )}
                   >
                     {link.label}
                   </a>
                 );
               })}
-              <LanguageSelector className="ml-2" />
+              <div className="flex items-center gap-1 ml-2">
+                <LanguageSelector inverted={isOverHero} />
+                <ThemeToggle inverted={isOverHero} />
+              </div>
             </div>
 
             {/* Mobile Menu Button */}
-            <div className="flex items-center gap-2 md:hidden">
-              <LanguageSelector />
+            <div className="flex items-center gap-1 md:hidden">
+              <LanguageSelector inverted={isOverHero} />
+              <ThemeToggle inverted={isOverHero} />
               <button
                 type="button"
                 className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] p-2 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
@@ -143,9 +185,9 @@ export const Navigation = () => {
                 aria-controls="mobile-navigation"
               >
                 {isOpen ? (
-                  <X className="h-6 w-6 text-foreground" aria-hidden="true" />
+                  <X className={cn("h-6 w-6", isOverHero ? "text-white" : "text-foreground")} aria-hidden="true" />
                 ) : (
-                  <Menu className="h-6 w-6 text-foreground" aria-hidden="true" />
+                  <Menu className={cn("h-6 w-6", isOverHero ? "text-white" : "text-foreground")} aria-hidden="true" />
                 )}
               </button>
             </div>
