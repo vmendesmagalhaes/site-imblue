@@ -1,37 +1,40 @@
+import { useTranslation } from "react-i18next";
 import { Code2, Lightbulb, Network } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 
-const services = [
-  {
-    icon: Code2,
-    title: "Custom software development",
-    description: "We create exclusive solutions for your business, tailored to meet the specific needs of port operations and maritime logistics.",
-    color: "bg-primary/10 text-primary",
-  },
-  {
-    icon: Lightbulb,
-    title: "Blue economy consultancy",
-    description: "Strategic support for sustainable operations, helping your business thrive while protecting our oceans and waterways through innovative blue economy approaches.",
-    color: "bg-secondary/10 text-secondary",
-  },
-  {
-    icon: Network,
-    title: "Systems integration",
-    description: "Connect your port platforms for greater efficiency, ensuring seamless data flow between different maritime systems and operational departments.",
-    color: "bg-accent/10 text-accent",
-  },
-];
-
 export const Services = () => {
+  const { t } = useTranslation();
+
+  const services = [
+    {
+      icon: Code2,
+      title: t("services.customTitle"),
+      description: t("services.customDesc"),
+      color: "bg-primary/10 text-primary",
+    },
+    {
+      icon: Lightbulb,
+      title: t("services.consultancyTitle"),
+      description: t("services.consultancyDesc"),
+      color: "bg-secondary/10 text-secondary",
+    },
+    {
+      icon: Network,
+      title: t("services.integrationTitle"),
+      description: t("services.integrationDesc"),
+      color: "bg-accent/10 text-accent",
+    },
+  ];
+
   return (
-    <section id="services" className="py-24 bg-background">
+    <section id="services" className="scroll-mt-20 py-24 bg-background">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-nunito font-extrabold text-foreground mb-4">
-            Our services
+            {t("services.heading")}
           </h2>
           <p className="text-lg font-montserrat font-medium text-muted-foreground max-w-2xl mx-auto">
-            Comprehensive solutions designed to transform your port operations
+            {t("services.subheading")}
           </p>
         </div>
 

@@ -99,6 +99,16 @@ All colors MUST be HSL.
   body {
     @apply bg-background text-foreground;
   }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
 }
 
 @layer utilities {
@@ -114,7 +124,9 @@ All colors MUST be HSL.
   }
 
   .animate-fade-in {
-    animation: fade-in 1s ease-out;
+    @media (prefers-reduced-motion: no-preference) {
+      animation: fade-in 1s ease-out;
+    }
   }
 
   .transition-smooth {

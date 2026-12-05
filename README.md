@@ -1,73 +1,39 @@
-# Welcome to your Lovable project
+# imblue — site institucional
 
-## Project info
+Site da **imblue** (https://www.imblue.com.br) — blue software para operações
+portuárias sustentáveis.
 
-**URL**: https://lovable.dev/projects/63619258-c950-4b88-a672-73c29f921d69
-
-## How can I edit this code?
-
-There are several ways of editing your application.
-
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/63619258-c950-4b88-a672-73c29f921d69) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
-```
-
-**Edit a file directly in GitHub**
-
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
+## Tecnologias
 
 - Vite
 - TypeScript
 - React
-- shadcn-ui
+- shadcn/ui
 - Tailwind CSS
+- i18next / react-i18next (site bilíngue PT-BR / EN, padrão PT-BR)
 
-## How can I deploy this project?
+## Rodando localmente
 
-Simply open [Lovable](https://lovable.dev/projects/63619258-c950-4b88-a672-73c29f921d69) and click on Share -> Publish.
+Requer Node.js e npm.
 
-## Can I connect a custom domain to my Lovable project?
+```sh
+npm install
+npm run dev      # ambiente de desenvolvimento
+npm run build    # gera a versão de produção na pasta dist/
+```
 
-Yes, you can!
+## Traduções
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+Os textos ficam em arquivos JSON:
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+- `src/i18n/locales/pt-BR.json` — português (idioma padrão)
+- `src/i18n/locales/en.json` — inglês
+
+Após o build, esses arquivos também são publicados em `dist/locales/` e podem ser
+editados diretamente no servidor para ajustes de texto sem novo build.
+
+## Deploy
+
+O conteúdo da pasta `dist/` (após `npm run build`) é enviado para o `public_html`
+da hospedagem. Inclui um `.htaccess` com fallback de rotas (SPA) e cache
+desativado para os arquivos de tradução.

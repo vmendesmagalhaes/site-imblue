@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -6,19 +8,21 @@ import portOperations from "@/assets/port-operations.jpg";
 import soyTrucks from "@/assets/soy-trucks.jpg";
 
 const Portfolio = () => {
+  const { t } = useTranslation();
+
   return (
     <div className="min-h-screen">
       <Navigation />
-      
+      <main id="main-content" tabIndex={-1}>
       {/* Hero Section */}
       <section className="pt-32 pb-12 bg-gradient-to-b from-muted to-background">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center animate-fade-in">
             <h1 className="text-4xl md:text-5xl font-nunito font-extrabold mb-6 text-foreground">
-              Our solutions portfolio
+              {t("portfolio.title")}
             </h1>
             <p className="text-xl font-montserrat font-medium text-muted-foreground">
-              Specialized software for bulk cargo operations in chemical and agricultural sectors
+              {t("portfolio.subtitle")}
             </p>
           </div>
         </div>
@@ -30,18 +34,20 @@ const Portfolio = () => {
           <div className="max-w-6xl mx-auto">
             <div className="mb-12 animate-fade-in">
               <div className="relative w-full h-80 md:h-[500px] rounded-lg shadow-lg mb-8 overflow-hidden">
-                <img 
-                  src={portOperations} 
-                  alt="Port operations at Porto de Rio Grande" 
+                <img
+                  src={portOperations}
+                  alt="Port operations at Porto de Rio Grande"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/80 to-primary/70" />
               </div>
               <h2 className="text-3xl md:text-4xl font-nunito font-extrabold mb-4 text-foreground">
-                Port operations software
+                {t("portfolio.portOpsTitle")}
               </h2>
               <p className="text-lg font-montserrat font-medium text-muted-foreground">
-                Comprehensive solutions for managing bulk cargo operations in ports and terminals
+                {t("portfolio.portOpsSubtitle")}
               </p>
             </div>
 
@@ -51,15 +57,14 @@ const Portfolio = () => {
                   <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
                     <Package className="w-6 h-6 text-primary" />
                   </div>
-                  <CardTitle>Commercial tools</CardTitle>
+                  <CardTitle>{t("portfolio.commercialTitle")}</CardTitle>
                   <CardDescription>
-                    Complete commercial management for port operations
+                    {t("portfolio.commercialCardDesc")}
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
                   <p className="text-muted-foreground">
-                    Streamline your commercial operations with integrated tools for pricing, 
-                    contracts, billing, and customer relationship management tailored for bulk cargo terminals.
+                    {t("portfolio.commercialDescFull")}
                   </p>
                 </CardContent>
               </Card>
@@ -69,15 +74,14 @@ const Portfolio = () => {
                   <div className="w-12 h-12 bg-secondary/10 rounded-lg flex items-center justify-center mb-4">
                     <Ship className="w-6 h-6 text-secondary" />
                   </div>
-                  <CardTitle>Ship lineup management</CardTitle>
+                  <CardTitle>{t("portfolio.shipLineupTitle")}</CardTitle>
                   <CardDescription>
-                    Real-time vessel scheduling and berthing optimization
+                    {t("portfolio.shipLineupCardDesc")}
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
                   <p className="text-muted-foreground">
-                    Optimize berth allocation and vessel turnaround times with intelligent lineup 
-                    management, considering cargo types, vessel specifications, and operational constraints.
+                    {t("portfolio.shipLineupDescFull")}
                   </p>
                 </CardContent>
               </Card>
@@ -87,15 +91,14 @@ const Portfolio = () => {
                   <div className="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center mb-4">
                     <RefreshCw className="w-6 h-6 text-accent" />
                   </div>
-                  <CardTitle>Operation control</CardTitle>
+                  <CardTitle>{t("portfolio.operationControlTitle")}</CardTitle>
                   <CardDescription>
-                    Monitor and control all port operations in real-time
+                    {t("portfolio.operationControlCardDesc")}
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
                   <p className="text-muted-foreground">
-                    Track loading and unloading operations, equipment utilization, and productivity 
-                    metrics with real-time dashboards and automated reporting for bulk cargo handling.
+                    {t("portfolio.operationControlDesc")}
                   </p>
                 </CardContent>
               </Card>
@@ -105,15 +108,14 @@ const Portfolio = () => {
                   <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
                     <MessageSquare className="w-6 h-6 text-primary" />
                   </div>
-                  <CardTitle>WhatsApp integration</CardTitle>
+                  <CardTitle>{t("portfolio.whatsappTitle")}</CardTitle>
                   <CardDescription>
-                    Instant communication and notifications
+                    {t("portfolio.whatsappCardDesc")}
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
                   <p className="text-muted-foreground">
-                    Stay connected with automated WhatsApp notifications for critical events, 
-                    operational updates, and enable seamless communication between teams and stakeholders.
+                    {t("portfolio.whatsappDesc")}
                   </p>
                 </CardContent>
               </Card>
@@ -123,17 +125,14 @@ const Portfolio = () => {
                   <div className="w-12 h-12 bg-secondary/10 rounded-lg flex items-center justify-center mb-4">
                     <Smartphone className="w-6 h-6 text-secondary" />
                   </div>
-                  <CardTitle>Real-time mobile application</CardTitle>
+                  <CardTitle>{t("portfolio.mobileTitle")}</CardTitle>
                   <CardDescription>
-                    Access operations anywhere, anytime
+                    {t("portfolio.mobileCardDesc")}
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
                   <p className="text-muted-foreground">
-                    Our proprietary mobile application provides real-time access to all operational 
-                    data, enabling field teams to update information, receive notifications, and make 
-                    informed decisions on the go. Monitor vessel operations, cargo movements, and 
-                    equipment status directly from your smartphone or tablet.
+                    {t("portfolio.mobileDesc")}
                   </p>
                 </CardContent>
               </Card>
@@ -148,18 +147,18 @@ const Portfolio = () => {
           <div className="max-w-6xl mx-auto">
             <div className="mb-12 animate-fade-in">
               <div className="relative w-full h-80 md:h-[500px] rounded-lg shadow-lg mb-8 overflow-hidden">
-                <img 
-                  src={soyTrucks} 
-                  alt="Trucks unloading soybeans at agricultural facility" 
+                <img
+                  src={soyTrucks}
+                  alt="Trucks unloading soybeans at agricultural facility"
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/80 to-primary/70" />
               </div>
               <h2 className="text-3xl md:text-4xl font-nunito font-extrabold mb-4 text-foreground">
-                Product management software
+                {t("portfolio.productMgmtTitle")}
               </h2>
               <p className="text-lg font-montserrat font-medium text-muted-foreground">
-                End-to-end management for bulk chemical and agricultural products
+                {t("portfolio.productMgmtSubtitle")}
               </p>
             </div>
 
@@ -169,16 +168,14 @@ const Portfolio = () => {
                   <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
                     <Warehouse className="w-6 h-6 text-primary" />
                   </div>
-                  <CardTitle>Storage management</CardTitle>
+                  <CardTitle>{t("portfolio.storageTitle")}</CardTitle>
                   <CardDescription>
-                    Complete warehouse and tank farm control
+                    {t("portfolio.storageCardDesc")}
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
                   <p className="text-muted-foreground">
-                    Manage storage capacity, inventory levels, and product segregation for bulk 
-                    chemicals and agricultural commodities. Track tank levels, warehouse zones, 
-                    and optimize space utilization.
+                    {t("portfolio.storageDescFull")}
                   </p>
                 </CardContent>
               </Card>
@@ -188,15 +185,14 @@ const Portfolio = () => {
                   <div className="w-12 h-12 bg-secondary/10 rounded-lg flex items-center justify-center mb-4">
                     <Calendar className="w-6 h-6 text-secondary" />
                   </div>
-                  <CardTitle>Scheduling system</CardTitle>
+                  <CardTitle>{t("portfolio.schedulingTitle")}</CardTitle>
                   <CardDescription>
-                    Automated appointment and slot management
+                    {t("portfolio.schedulingCardDesc")}
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
                   <p className="text-muted-foreground">
-                    Streamline receiving and shipping schedules with automated slot allocation, 
-                    preventing congestion and optimizing resource utilization for bulk cargo operations.
+                    {t("portfolio.schedulingDesc")}
                   </p>
                 </CardContent>
               </Card>
@@ -206,15 +202,14 @@ const Portfolio = () => {
                   <div className="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center mb-4">
                     <Truck className="w-6 h-6 text-accent" />
                   </div>
-                  <CardTitle>Receiving & shipping</CardTitle>
+                  <CardTitle>{t("portfolio.receivingTitle")}</CardTitle>
                   <CardDescription>
-                    Track all inbound and outbound operations
+                    {t("portfolio.receivingCardDesc")}
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
                   <p className="text-muted-foreground">
-                    Manage the complete receiving and shipping process for bulk products, including 
-                    weighing, sampling, quality control, and documentation for chemicals and agricultural goods.
+                    {t("portfolio.receivingDescFull")}
                   </p>
                 </CardContent>
               </Card>
@@ -224,16 +219,14 @@ const Portfolio = () => {
                   <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
                     <RefreshCw className="w-6 h-6 text-primary" />
                   </div>
-                  <CardTitle>Transfers & cargo movements</CardTitle>
+                  <CardTitle>{t("portfolio.transfersTitle")}</CardTitle>
                   <CardDescription>
-                    Internal movement and repositioning control
+                    {t("portfolio.transfersCardDesc")}
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
                   <p className="text-muted-foreground">
-                    Control internal transfers, tank-to-tank movements, and cargo repositioning. 
-                    Track every movement of bulk products within your facility with complete 
-                    traceability and compliance documentation.
+                    {t("portfolio.transfersDesc")}
                   </p>
                 </CardContent>
               </Card>
@@ -247,24 +240,21 @@ const Portfolio = () => {
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center animate-fade-in">
             <h2 className="text-3xl md:text-4xl font-nunito font-extrabold mb-6 text-foreground">
-              Ready to transform your operations?
+              {t("portfolio.ctaTitle")}
             </h2>
             <p className="text-xl font-montserrat font-medium text-muted-foreground mb-8">
-              Let's discuss how our solutions can optimize your bulk cargo operations
+              {t("portfolio.ctaSubtitle")}
             </p>
-            <a
-              href="#contact"
-              onClick={(e) => {
-                e.preventDefault();
-                window.location.href = "/#contact";
-              }}
+            <Link
+              to="/#contact"
               className="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/90 h-11 px-8"
             >
-              Get in touch
-            </a>
+              {t("portfolio.ctaButton")}
+            </Link>
           </div>
         </div>
       </section>
+      </main>
 
       <Footer />
     </div>

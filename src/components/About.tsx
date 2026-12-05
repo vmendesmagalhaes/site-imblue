@@ -1,16 +1,21 @@
+import { lazy, Suspense } from "react";
+import { Trans, useTranslation } from "react-i18next";
 import { Waves, Target, Users } from "lucide-react";
 import portTechImage from "@/assets/port-tech.jpg";
-import { BrazilMap } from "./BrazilMap";
+
+const BrazilMap = lazy(() => import("./BrazilMap").then((m) => ({ default: m.BrazilMap })));
 
 export const About = () => {
+  const { t } = useTranslation();
+
   return (
-    <section id="about" className="py-24 bg-gradient-to-b from-background to-muted/30">
+    <section id="about" className="scroll-mt-20 py-24 bg-gradient-to-b from-background to-muted/30">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-nunito font-extrabold text-foreground mb-4">
-            Blue softwares
+            {t("about.heading")}
           </h2>
-          <p className="text-xl font-montserrat font-medium text-primary">Tech on port operations</p>
+          <p className="text-xl font-montserrat font-medium text-primary">{t("about.subheading")}</p>
         </div>
 
         <div className="grid md:grid-cols-2 gap-12 items-start max-w-6xl mx-auto mb-16">
@@ -20,6 +25,8 @@ export const About = () => {
             <img
               src={portTechImage}
               alt="Port Technology"
+              loading="lazy"
+              decoding="async"
               className="relative rounded-2xl shadow-elegant w-full h-auto"
             />
           </div>
@@ -28,13 +35,13 @@ export const About = () => {
           <div className="space-y-8">
             <div>
               <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-                At <span className="font-semibold text-primary">imblue</span>, we develop innovative solutions that transform port 
-                operations, promoting a bluer and more sustainable world through blue economy principles.
+                <Trans
+                  i18nKey="about.para1"
+                  components={{ b: <span className="font-semibold text-primary" /> }}
+                />
               </p>
               <p className="text-lg text-muted-foreground leading-relaxed">
-                Our team of experts combines deep industry knowledge with cutting-edge technology to create 
-                software that optimizes port processes, reduces environmental impact, and increases operational 
-                efficiency in maritime logistics.
+                {t("about.para2")}
               </p>
             </div>
 
@@ -45,9 +52,9 @@ export const About = () => {
                   <Waves className="h-6 w-6 text-primary" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-foreground mb-1">Sustainable solutions</h3>
+                  <h3 className="font-semibold text-foreground mb-1">{t("about.point1Title")}</h3>
                   <p className="text-muted-foreground">
-                    Committed to the blue economy and environmental preservation
+                    {t("about.point1Desc")}
                   </p>
                 </div>
               </div>
@@ -57,9 +64,9 @@ export const About = () => {
                   <Target className="h-6 w-6 text-secondary" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-foreground mb-1">Precision technology</h3>
+                  <h3 className="font-semibold text-foreground mb-1">{t("about.point2Title")}</h3>
                   <p className="text-muted-foreground">
-                    Cutting-edge software tailored for port operations
+                    {t("about.point2Desc")}
                   </p>
                 </div>
               </div>
@@ -69,9 +76,9 @@ export const About = () => {
                   <Users className="h-6 w-6 text-accent" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-foreground mb-1">Expert team</h3>
+                  <h3 className="font-semibold text-foreground mb-1">{t("about.point3Title")}</h3>
                   <p className="text-muted-foreground">
-                    Deep maritime industry knowledge meets innovation
+                    {t("about.point3Desc")}
                   </p>
                 </div>
               </div>
@@ -83,15 +90,23 @@ export const About = () => {
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-8">
             <h3 className="text-3xl md:text-4xl font-nunito font-extrabold text-foreground mb-4">
-              Our presence across Brazil
+              {t("about.mapTitle")}
             </h3>
             <p className="text-lg font-montserrat font-medium text-muted-foreground">
-              Serving major ports throughout the Brazilian coast
+              {t("about.mapSubtitle")}
             </p>
           </div>
           <div className="bg-card rounded-2xl shadow-elegant p-8">
             <div className="w-full h-[600px] rounded-xl overflow-hidden">
-              <BrazilMap />
+              <Suspense
+                fallback={
+                  <div className="w-full h-full flex items-center justify-center bg-muted/40 text-muted-foreground text-sm">
+                    Loading map...
+                  </div>
+                }
+              >
+                <BrazilMap />
+              </Suspense>
             </div>
           </div>
         </div>
