@@ -31,10 +31,14 @@ $raw  = file_get_contents('php://input');
 $data = json_decode($raw, true);
 if (!is_array($data)) { $data = $_POST; }
 
-$name    = isset($data['name'])    ? trim($data['name'])    : '';
-$email   = isset($data['email'])   ? trim($data['email'])   : '';
-$phone   = isset($data['phone'])   ? trim($data['phone'])   : '';
+$name    = isset($data['name'])    ? str_replace(array("\r", "\n"), ' ', trim($data['name']))    : '';
+$email   = isset($data['email'])   ? str_replace(array("\r", "\n"), '', trim($data['email']))   : '';
+$phone   = isset($data['phone'])   ? str_replace(array("\r", "\n"), ' ', trim($data['phone']))   : '';
 $message = isset($data['message']) ? trim($data['message']) : '';
+
+function str_len($text) {
+    return function_exists('mb_strlen') ? mb_strlen($text, 'UTF-8') : strlen($text);
+}
 
 function fail($code, $msg) {
     http_response_code($code);
@@ -42,10 +46,10 @@ function fail($code, $msg) {
     exit;
 }
 
-if ($name === '' || mb_strlen($name) > 100)                                   fail(400, 'Nome invalido');
-if ($email === '' || mb_strlen($email) > 255 || !filter_var($email, FILTER_VALIDATE_EMAIL)) fail(400, 'E-mail invalido');
-if (mb_strlen($phone) > 50)                                                   fail(400, 'Telefone invalido');
-if ($message === '' || mb_strlen($message) > 1000)                            fail(400, 'Mensagem invalida');
+if ($name === '' || str_len($name) > 100)                                        fail(400, 'Nome invalido');
+if ($email === '' || str_len($email) > 255 || !filter_var($email, FILTER_VALIDATE_EMAIL)) fail(400, 'E-mail invalido');
+if (str_len($phone) > 50)                                                        fail(400, 'Telefone invalido');
+if ($message === '' || str_len($message) > 1000)                                 fail(400, 'Mensagem invalida');
 
 // Escapa para o HTML do e-mail
 $nameE    = htmlspecialchars($name,    ENT_QUOTES, 'UTF-8');

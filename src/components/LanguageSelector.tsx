@@ -27,7 +27,7 @@ export const LanguageSelector = ({ className }: LanguageSelectorProps) => {
             onClick={() => i18n.changeLanguage(lang.code)}
             aria-pressed={current === lang.code}
             className={cn(
-              "px-1 transition-colors",
+              "inline-flex items-center justify-center min-h-[44px] min-w-[36px] px-2 md:min-h-0 md:min-w-0 md:px-1.5 md:py-1 rounded-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
               current === lang.code
                 ? "text-primary font-bold"
                 : "text-muted-foreground hover:text-primary"

@@ -1,139 +1,158 @@
+import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Package, Ship, Warehouse, Truck } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { scrollToSection } from "@/lib/utils";
 import portOperations from "@/assets/port-operations.jpg";
+import portOperationsWebp from "@/assets/port-operations.webp";
 import soyTrucks from "@/assets/soy-trucks.jpg";
+import soyTrucksWebp from "@/assets/soy-trucks.webp";
+import { Reveal } from "./Reveal";
 
 export const PortfolioSection = () => {
   const { t } = useTranslation();
 
+  const portOpsPillars = [
+    { label: t("portfolio.portOps.whoForLabel"), text: t("portfolio.portOps.whoForText"), accent: "border-t-primary" },
+    { label: t("portfolio.portOps.connectsLabel"), text: t("portfolio.portOps.connectsText"), accent: "border-t-secondary" },
+    { label: t("portfolio.portOps.autonomousLabel"), text: t("portfolio.portOps.autonomousText"), accent: "border-t-accent" },
+    { label: t("portfolio.portOps.painLabel"), text: t("portfolio.portOps.painText"), accent: "border-t-primary" },
+  ];
+
+  const yardMgmtPillars = [
+    { label: t("portfolio.yardMgmt.whoForLabel"), text: t("portfolio.yardMgmt.whoForText"), accent: "border-t-primary" },
+    { label: t("portfolio.yardMgmt.connectsLabel"), text: t("portfolio.yardMgmt.connectsText"), accent: "border-t-secondary" },
+    { label: t("portfolio.yardMgmt.autonomousLabel"), text: t("portfolio.yardMgmt.autonomousText"), accent: "border-t-accent" },
+    { label: t("portfolio.yardMgmt.painLabel"), text: t("portfolio.yardMgmt.painText"), accent: "border-t-primary" },
+  ];
+
   return (
-    <section id="portfolio" className="scroll-mt-20 py-20 bg-muted/30">
+    <section id="portfolio" className="scroll-mt-20 py-14 md:py-24 bg-muted/30">
       <div className="container mx-auto px-4">
         <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-12 animate-fade-in">
-            <h2 className="text-3xl md:text-4xl font-nunito font-extrabold mb-4 text-foreground">
-              {t("portfolio.title")}
-            </h2>
-            <p className="text-xl font-montserrat font-medium text-muted-foreground">
-              {t("portfolio.subtitle")}
-            </p>
-          </div>
-
-          {/* Port Operations Software */}
-          <div className="mb-16">
-            <div className="mb-8">
-              <div className="relative w-full h-64 md:h-96 rounded-lg shadow-lg mb-6 overflow-hidden">
-                <img
-                  src={portOperations}
-                  alt="Port operations at Porto de Rio Grande"
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/80 to-primary/70" />
-              </div>
-              <h3 className="text-2xl md:text-3xl font-nunito font-extrabold mb-3 text-foreground">
-                {t("portfolio.portOpsTitle")}
-              </h3>
-              <p className="text-lg font-montserrat font-medium text-muted-foreground">
-                {t("portfolio.portOpsSubtitle")}
+          <Reveal>
+            <div className="text-center mb-10 md:mb-16">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-nunito font-extrabold mb-4 text-foreground">
+                {t("portfolio.title")}
+              </h2>
+              <p className="text-base sm:text-lg md:text-xl font-montserrat font-medium text-muted-foreground max-w-3xl mx-auto">
+                {t("portfolio.subtitle")}
               </p>
             </div>
+          </Reveal>
 
-            <div className="grid md:grid-cols-2 gap-6">
-              <Card className="hover:shadow-lg transition-shadow">
-                <CardHeader>
-                  <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
-                    <Package className="w-6 h-6 text-primary" />
-                  </div>
-                  <CardTitle>{t("portfolio.commercialTitle")}</CardTitle>
-                  <CardDescription>
-                    {t("portfolio.commercialCardDesc")}
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground">
-                    {t("portfolio.commercialDescShort")}
-                  </p>
-                </CardContent>
-              </Card>
-
-              <Card className="hover:shadow-lg transition-shadow">
-                <CardHeader>
-                  <div className="w-12 h-12 bg-secondary/10 rounded-lg flex items-center justify-center mb-4">
-                    <Ship className="w-6 h-6 text-secondary" />
-                  </div>
-                  <CardTitle>{t("portfolio.shipLineupTitle")}</CardTitle>
-                  <CardDescription>
-                    {t("portfolio.shipLineupCardDesc")}
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground">
-                    {t("portfolio.shipLineupDescShort")}
-                  </p>
-                </CardContent>
-              </Card>
-            </div>
-          </div>
-
-          {/* Product Management Software */}
-          <div className="mb-12">
-            <div className="mb-8">
-              <div className="relative w-full h-64 md:h-96 rounded-lg shadow-lg mb-6 overflow-hidden">
-                <img
-                  src={soyTrucks}
-                  alt="Trucks unloading soybeans at agricultural facility"
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/80 to-primary/70" />
+          {/* Software 1: Port Operations Software */}
+          <Reveal>
+            <div className="mb-10 md:mb-16 rounded-2xl bg-card border border-border shadow-elegant overflow-hidden">
+              <div className="relative w-full h-56 sm:h-64 md:h-80 overflow-hidden">
+                <picture>
+                  <source srcSet={portOperationsWebp} type="image/webp" />
+                  <img
+                    src={portOperations}
+                    alt={t("portfolio.portOps.imageAlt")}
+                    width={1280}
+                    height={720}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover"
+                  />
+                </picture>
+                <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/50 to-primary/20" />
+                <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6">
+                  <span className="inline-block rounded-full bg-secondary/95 px-4 py-1 text-xs md:text-sm font-semibold text-secondary-foreground shadow-sm">
+                    {t("portfolio.portOps.badge")}
+                  </span>
+                </div>
               </div>
-              <h3 className="text-2xl md:text-3xl font-nunito font-extrabold mb-3 text-foreground">
-                {t("portfolio.productMgmtTitle")}
-              </h3>
-              <p className="text-lg font-montserrat font-medium text-muted-foreground">
-                {t("portfolio.productMgmtSubtitle")}
-              </p>
-            </div>
 
-            <div className="grid md:grid-cols-2 gap-6">
-              <Card className="hover:shadow-lg transition-shadow">
-                <CardHeader>
-                  <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
-                    <Warehouse className="w-6 h-6 text-primary" />
-                  </div>
-                  <CardTitle>{t("portfolio.storageTitle")}</CardTitle>
-                  <CardDescription>
-                    {t("portfolio.storageCardDesc")}
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground">
-                    {t("portfolio.storageDescShort")}
-                  </p>
-                </CardContent>
-              </Card>
+              <div className="p-5 sm:p-6 md:p-10 space-y-6">
+                <h3 className="text-2xl md:text-3xl font-nunito font-extrabold text-foreground">
+                  {t("portfolio.portOps.title")}
+                </h3>
 
-              <Card className="hover:shadow-lg transition-shadow">
-                <CardHeader>
-                  <div className="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center mb-4">
-                    <Truck className="w-6 h-6 text-accent" />
-                  </div>
-                  <CardTitle>{t("portfolio.receivingTitle")}</CardTitle>
-                  <CardDescription>
-                    {t("portfolio.receivingCardDesc")}
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground">
-                    {t("portfolio.receivingDescShort")}
-                  </p>
-                </CardContent>
-              </Card>
+                <div className="grid md:grid-cols-2 gap-4 md:gap-5">
+                  {portOpsPillars.map((pillar, index) => (
+                    <div
+                      key={index}
+                      className={`rounded-xl bg-muted/40 border border-border/70 border-t-4 ${pillar.accent} p-4 sm:p-5 space-y-2`}
+                    >
+                      <h4 className="text-sm font-bold tracking-wide text-primary">
+                        {pillar.label}
+                      </h4>
+                      <p className="text-sm md:text-base text-foreground/90 leading-relaxed">
+                        {pillar.text}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
+          </Reveal>
+
+          {/* Software 2: Yard, Warehouse, Scale & Grain Receiving Terminal Software */}
+          <Reveal>
+            <div className="mb-10 md:mb-14 rounded-2xl bg-card border border-border shadow-elegant overflow-hidden">
+              <div className="relative w-full h-56 sm:h-64 md:h-80 overflow-hidden">
+                <picture>
+                  <source srcSet={soyTrucksWebp} type="image/webp" />
+                  <img
+                    src={soyTrucks}
+                    alt={t("portfolio.yardMgmt.imageAlt")}
+                    width={1280}
+                    height={720}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover"
+                  />
+                </picture>
+                <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/50 to-primary/20" />
+                <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6">
+                  <span className="inline-block rounded-full bg-accent/95 px-4 py-1 text-xs md:text-sm font-semibold text-accent-foreground shadow-sm">
+                    {t("portfolio.yardMgmt.badge")}
+                  </span>
+                </div>
+              </div>
+
+              <div className="p-5 sm:p-6 md:p-10 space-y-6">
+                <h3 className="text-2xl md:text-3xl font-nunito font-extrabold text-foreground">
+                  {t("portfolio.yardMgmt.title")}
+                </h3>
+
+                <div className="grid md:grid-cols-2 gap-4 md:gap-5">
+                  {yardMgmtPillars.map((pillar, index) => (
+                    <div
+                      key={index}
+                      className={`rounded-xl bg-muted/40 border border-border/70 border-t-4 ${pillar.accent} p-4 sm:p-5 space-y-2`}
+                    >
+                      <h4 className="text-sm font-bold tracking-wide text-primary">
+                        {pillar.label}
+                      </h4>
+                      <p className="text-sm md:text-base text-foreground/90 leading-relaxed">
+                        {pillar.text}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </Reveal>
+
+          {/* Explore Full Modules CTA */}
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <Button asChild size="lg" className="w-full sm:w-auto group shadow-elegant">
+              <Link to="/portfolio">
+                {t("portfolio.exploreButton")}
+                <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+              </Link>
+            </Button>
+            <Button
+              size="lg"
+              variant="outline"
+              className="w-full sm:w-auto"
+              onClick={() => scrollToSection("contact")}
+            >
+              {t("hero.getInTouch")}
+            </Button>
           </div>
         </div>
       </div>

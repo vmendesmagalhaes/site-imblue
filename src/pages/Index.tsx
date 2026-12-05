@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { Navigation } from "@/components/Navigation";
 import { Hero } from "@/components/Hero";
 import { About } from "@/components/About";
@@ -7,16 +8,22 @@ import { Services } from "@/components/Services";
 import { PortfolioSection } from "@/components/PortfolioSection";
 import { ContactForm } from "@/components/ContactForm";
 import { Footer } from "@/components/Footer";
+import { usePageMeta } from "@/hooks/use-page-meta";
+import { scrollToSection } from "@/lib/utils";
 
 const Index = () => {
   const { hash } = useLocation();
+  const { t } = useTranslation();
+
+  usePageMeta({
+    title: t("hero.pageTitle"),
+    description: t("hero.pageDescription"),
+    canonicalPath: "/",
+  });
 
   useEffect(() => {
     if (!hash) return;
-    const target = document.getElementById(hash.slice(1));
-    if (!target) return;
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    target.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
+    scrollToSection(hash.slice(1));
   }, [hash]);
 
   return (

@@ -13,6 +13,11 @@ export const DEFAULT_LANGUAGE: SupportedLanguage = "pt-BR";
 
 const getInitialLanguage = (): SupportedLanguage => {
   if (typeof window === "undefined") return DEFAULT_LANGUAGE;
+  const params = new URLSearchParams(window.location.search);
+  const queryLang = params.get("lang");
+  if (queryLang === "en" || queryLang === "pt-BR") {
+    return queryLang;
+  }
   const saved = window.localStorage.getItem(STORAGE_KEY);
   if (saved && (SUPPORTED_LANGUAGES as readonly string[]).includes(saved)) {
     return saved as SupportedLanguage;

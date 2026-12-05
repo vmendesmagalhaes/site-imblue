@@ -1,7 +1,10 @@
 import { lazy, Suspense } from "react";
 import { Trans, useTranslation } from "react-i18next";
-import { Waves, Target, Users } from "lucide-react";
+import { Target, Users } from "lucide-react";
+import logoIcon from "@/assets/logo-icon.png";
 import portTechImage from "@/assets/port-tech.jpg";
+import portTechImageWebp from "@/assets/port-tech.webp";
+import { Reveal } from "./Reveal";
 
 const BrazilMap = lazy(() => import("./BrazilMap").then((m) => ({ default: m.BrazilMap })));
 
@@ -9,107 +12,115 @@ export const About = () => {
   const { t } = useTranslation();
 
   return (
-    <section id="about" className="scroll-mt-20 py-24 bg-gradient-to-b from-background to-muted/30">
+    <section id="about" className="scroll-mt-20 py-14 md:py-24 bg-gradient-to-b from-background to-muted/30">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-nunito font-extrabold text-foreground mb-4">
-            {t("about.heading")}
-          </h2>
-          <p className="text-xl font-montserrat font-medium text-primary">{t("about.subheading")}</p>
-        </div>
-
-        <div className="grid md:grid-cols-2 gap-12 items-start max-w-6xl mx-auto mb-16">
-          {/* Image */}
-          <div className="relative">
-            <div className="absolute inset-0 bg-gradient-ocean rounded-2xl blur-3xl opacity-20" />
-            <img
-              src={portTechImage}
-              alt="Port Technology"
-              loading="lazy"
-              decoding="async"
-              className="relative rounded-2xl shadow-elegant w-full h-auto"
-            />
+        <Reveal>
+          <div className="text-center mb-10 md:mb-16">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-nunito font-extrabold text-foreground mb-4">
+              {t("about.heading")}
+            </h2>
+            <p className="text-lg md:text-xl font-montserrat font-medium text-primary">{t("about.subheading")}</p>
           </div>
+        </Reveal>
 
-          {/* Content */}
-          <div className="space-y-8">
-            <div>
-              <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-                <Trans
-                  i18nKey="about.para1"
-                  components={{ b: <span className="font-semibold text-primary" /> }}
+        <Reveal>
+          <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-start max-w-6xl mx-auto mb-12 md:mb-16">
+            {/* Image */}
+            <div className="relative">
+              <div className="absolute inset-0 bg-gradient-ocean rounded-2xl blur-3xl opacity-20" />
+              <picture>
+                <source srcSet={portTechImageWebp} type="image/webp" />
+                <img
+                  src={portTechImage}
+                  alt={t("about.imageAlt")}
+                  width={1600}
+                  height={900}
+                  loading="lazy"
+                  decoding="async"
+                  className="relative rounded-2xl shadow-elegant w-full h-auto aspect-video object-cover"
                 />
-              </p>
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                {t("about.para2")}
-              </p>
+              </picture>
             </div>
 
-            {/* Key Points */}
-            <div className="space-y-4">
-              <div className="flex items-start space-x-4">
-                <div className="bg-primary/10 p-3 rounded-lg">
-                  <Waves className="h-6 w-6 text-primary" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-foreground mb-1">{t("about.point1Title")}</h3>
-                  <p className="text-muted-foreground">
-                    {t("about.point1Desc")}
-                  </p>
-                </div>
+            {/* Content */}
+            <div className="space-y-6 md:space-y-8">
+              <div>
+                <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
+                  <Trans
+                    i18nKey="about.para1"
+                    components={{ b: <span className="font-semibold text-primary" /> }}
+                  />
+                </p>
               </div>
 
-              <div className="flex items-start space-x-4">
-                <div className="bg-secondary/10 p-3 rounded-lg">
-                  <Target className="h-6 w-6 text-secondary" />
+              {/* Key Points */}
+              <div className="space-y-4">
+                <div className="flex items-start space-x-4">
+                  <div className="bg-primary/10 p-2 rounded-lg shrink-0">
+                    <img src={logoIcon} alt="imblue" width={36} height={36} className="h-9 w-9 object-contain" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-foreground mb-1">{t("about.point1Title")}</h3>
+                    <p className="text-muted-foreground">
+                      {t("about.point1Desc")}
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <h3 className="font-semibold text-foreground mb-1">{t("about.point2Title")}</h3>
-                  <p className="text-muted-foreground">
-                    {t("about.point2Desc")}
-                  </p>
-                </div>
-              </div>
 
-              <div className="flex items-start space-x-4">
-                <div className="bg-accent/10 p-3 rounded-lg">
-                  <Users className="h-6 w-6 text-accent" />
+                <div className="flex items-start space-x-4">
+                  <div className="bg-secondary/10 p-3 rounded-lg shrink-0">
+                    <Target className="h-6 w-6 text-secondary" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-foreground mb-1">{t("about.point2Title")}</h3>
+                    <p className="text-muted-foreground">
+                      {t("about.point2Desc")}
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <h3 className="font-semibold text-foreground mb-1">{t("about.point3Title")}</h3>
-                  <p className="text-muted-foreground">
-                    {t("about.point3Desc")}
-                  </p>
+
+                <div className="flex items-start space-x-4">
+                  <div className="bg-accent/10 p-3 rounded-lg shrink-0">
+                    <Users className="h-6 w-6 text-accent" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-foreground mb-1">{t("about.point3Title")}</h3>
+                    <p className="text-muted-foreground">
+                      {t("about.point3Desc")}
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
+        </Reveal>
 
         {/* Brazil Map Section */}
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-8">
-            <h3 className="text-3xl md:text-4xl font-nunito font-extrabold text-foreground mb-4">
-              {t("about.mapTitle")}
-            </h3>
-            <p className="text-lg font-montserrat font-medium text-muted-foreground">
-              {t("about.mapSubtitle")}
-            </p>
-          </div>
-          <div className="bg-card rounded-2xl shadow-elegant p-8">
-            <div className="w-full h-[600px] rounded-xl overflow-hidden">
-              <Suspense
-                fallback={
-                  <div className="w-full h-full flex items-center justify-center bg-muted/40 text-muted-foreground text-sm">
-                    Loading map...
-                  </div>
-                }
-              >
-                <BrazilMap />
-              </Suspense>
+        <Reveal>
+          <div className="max-w-6xl mx-auto">
+            <div className="text-center mb-6 md:mb-8">
+              <h3 className="text-2xl sm:text-3xl md:text-4xl font-nunito font-extrabold text-foreground mb-3 md:mb-4">
+                {t("about.mapTitle")}
+              </h3>
+              <p className="text-base md:text-lg font-montserrat font-medium text-muted-foreground">
+                {t("about.mapSubtitle")}
+              </p>
+            </div>
+            <div className="bg-card rounded-2xl shadow-elegant p-3 sm:p-6 md:p-8">
+              <div className="w-full h-[340px] sm:h-[460px] md:h-[600px] rounded-xl overflow-hidden">
+                <Suspense
+                  fallback={
+                    <div className="w-full h-full flex items-center justify-center bg-muted/40 text-muted-foreground text-sm">
+                      {t("about.loadingMap")}
+                    </div>
+                  }
+                >
+                  <BrazilMap />
+                </Suspense>
+              </div>
             </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

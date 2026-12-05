@@ -17,6 +17,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { toast } from "sonner";
 import { Mail, MapPin, Loader2, Instagram, Linkedin } from "lucide-react";
+import { Reveal } from "./Reveal";
 
 export const ContactForm = () => {
   const { t } = useTranslation();
@@ -101,20 +102,23 @@ export const ContactForm = () => {
   };
 
   return (
-    <section id="contact" className="scroll-mt-20 py-24 bg-gradient-to-b from-muted/30 to-background">
+    <section id="contact" className="scroll-mt-20 py-14 md:py-24 bg-gradient-to-b from-muted/30 to-background">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-nunito font-extrabold text-foreground mb-4">
-            {t("contact.heading")}
-          </h2>
-          <p className="text-lg font-montserrat font-medium text-primary">
-            {t("contact.slogan")}
-          </p>
-        </div>
+        <Reveal>
+          <div className="text-center mb-10 md:mb-16">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-nunito font-extrabold text-foreground mb-4">
+              {t("contact.heading")}
+            </h2>
+            <p className="text-base md:text-lg font-montserrat font-medium text-primary">
+              {t("contact.slogan")}
+            </p>
+          </div>
+        </Reveal>
 
-        <div className="grid md:grid-cols-2 gap-12 max-w-6xl mx-auto">
-          {/* Contact Form */}
-          <div className="bg-card rounded-2xl shadow-elegant p-8">
+        <Reveal>
+          <div className="grid md:grid-cols-2 gap-8 md:gap-12 max-w-6xl mx-auto">
+            {/* Contact Form */}
+            <div className="bg-card rounded-2xl shadow-elegant p-6 sm:p-8">
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
                 <FormField
@@ -282,14 +286,15 @@ export const ContactForm = () => {
             </div>
 
             {/* Additional Info Card */}
-            <div className="bg-gradient-ocean text-primary-foreground rounded-2xl p-8 shadow-elegant">
+            <div className="bg-gradient-ocean text-primary-foreground rounded-2xl p-6 sm:p-8 shadow-elegant">
               <h3 className="text-xl font-bold mb-4">{t("contact.cardTitle")}</h3>
               <p className="leading-relaxed">
                 {t("contact.cardDesc")}
               </p>
             </div>
           </div>
-        </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
