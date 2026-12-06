@@ -109,7 +109,10 @@ export const ContactForm = () => {
             <h2 className="text-fluid-h2 font-nunito font-extrabold text-foreground mb-4">
               {t("contact.heading")}
             </h2>
-            <p className="text-base md:text-lg font-montserrat font-medium text-primary">
+            <p className="text-base md:text-lg font-montserrat font-medium text-muted-foreground max-w-2xl mx-auto mb-2">
+              {t("contact.diagnosticSupport")}
+            </p>
+            <p className="text-base md:text-lg font-montserrat font-semibold text-primary">
               {t("contact.slogan")}
             </p>
           </div>

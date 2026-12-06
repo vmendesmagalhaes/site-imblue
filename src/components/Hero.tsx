@@ -58,6 +58,10 @@ export const Hero = () => {
               {t("hero.getInTouch")}
             </Button>
           </div>
+
+          <p className="text-sm md:text-base font-montserrat text-primary-foreground/90 max-w-2xl mx-auto">
+            {t("hero.diagnosticSupport")}
+          </p>
         </div>
       </div>
 

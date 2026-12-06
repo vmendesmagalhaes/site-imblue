@@ -29,7 +29,7 @@ export const Navigation = () => {
 
   useEffect(() => {
     if (location.pathname !== "/") {
-      setActiveSection(location.pathname === "/portfolio" ? "portfolio" : "");
+      setActiveSection(location.pathname.startsWith("/portfolio") ? "portfolio-page" : "");
       return;
     }
 
@@ -75,9 +75,16 @@ export const Navigation = () => {
     };
   }, [isOpen]);
 
-  const handleNavClick = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
+  const handleNavClick = (event: MouseEvent<HTMLAnchorElement>, id: string, to?: string) => {
     setIsOpen(false);
     event.preventDefault();
+
+    if (to) {
+      if (location.pathname !== to) {
+        runViewTransition(() => navigate(to));
+      }
+      return;
+    }
 
     if (location.pathname === "/") {
       scrollToSection(id);
@@ -89,11 +96,12 @@ export const Navigation = () => {
 
   const isOverHero = location.pathname === "/" && !isScrolled && !isOpen;
 
-  const links = [
+  const links: { id: string; label: string; to?: string }[] = [
     { id: "home", label: t("nav.home") },
     { id: "about", label: t("nav.about") },
     { id: "services", label: t("nav.services") },
     { id: "portfolio", label: t("nav.portfolio") },
+    { id: "portfolio-page", label: t("nav.portfolioPage"), to: "/portfolio" },
     { id: "contact", label: t("nav.contact") },
   ];
 
@@ -148,8 +156,8 @@ export const Navigation = () => {
                 return (
                   <a
                     key={link.id}
-                    href={`/#${link.id}`}
-                    onClick={(e) => handleNavClick(e, link.id)}
+                    href={link.to ?? `/#${link.id}`}
+                    onClick={(e) => handleNavClick(e, link.id, link.to)}
                     aria-current={isActive ? "true" : undefined}
                     className={cn(
                       "transition-colors font-medium rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
@@ -204,8 +212,8 @@ export const Navigation = () => {
                 return (
                   <a
                     key={link.id}
-                    href={`/#${link.id}`}
-                    onClick={(e) => handleNavClick(e, link.id)}
+                    href={link.to ?? `/#${link.id}`}
+                    onClick={(e) => handleNavClick(e, link.id, link.to)}
                     aria-current={isActive ? "true" : undefined}
                     className={cn(
                       "flex items-center w-full min-h-[44px] px-2 py-2.5 text-left transition-colors font-medium rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",

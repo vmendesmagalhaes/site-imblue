@@ -89,6 +89,9 @@ export const PortfolioSection = () => {
               <p className="text-base sm:text-lg md:text-xl font-montserrat font-medium text-muted-foreground max-w-3xl mx-auto">
                 {t("portfolio.subtitle")}
               </p>
+              <p className="mt-3 text-sm sm:text-base font-semibold text-primary max-w-3xl mx-auto">
+                {t("portfolio.customNotice")}
+              </p>
             </div>
           </Reveal>
 
@@ -192,6 +195,9 @@ export const PortfolioSection = () => {
           </Reveal>
 
           {/* Explore Full Modules CTA */}
+          <p className="text-sm sm:text-base text-muted-foreground text-center max-w-2xl mx-auto mb-5">
+            {t("hero.diagnosticSupport")}
+          </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Button asChild size="lg" className="w-full sm:w-auto group shadow-elegant">
               <a href="/portfolio" onClick={handleExploreClick}>

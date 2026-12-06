@@ -4,6 +4,7 @@
     "about": "Sobre nós",
     "services": "Soluções",
     "portfolio": "Softwares",
+    "portfolioPage": "Portfólio",
     "contact": "Contato",
     "skipToContent": "Pular para o conteúdo principal",
     "primaryLabel": "Navegação principal",
@@ -11,102 +12,143 @@
     "toggleMenu": "Alternar menu"
   },
   "hero": {
-    "pageTitle": "imblue | Softwares para portos e armazéns",
-    "pageDescription": "Economia azul aplicada a portos e agronegócio: software sob medida para operação portuária e gestão de pátio, armazéns, balanças e terminais de recebimento de grãos e fertilizantes.",
+    "pageTitle": "imblue | blue softwares",
+    "pageDescription": "Economia azul aplicada a portos e agronegócio: blue softwares sob medida para operações portuárias e gestão de pátio, armazéns, balanças e terminais de recebimento de grãos e fertilizantes.",
     "imageAlt": "Operações portuárias",
-    "titlePrefix": "Softwares para portos e ",
+    "titlePrefix": "Blue softwares para portos e ",
     "titleHighlight": "armazéns",
-    "subtitle": "Operação portuária e gestão autônoma de pátio, balanças e armazéns",
-    "viewServices": "Conhecer",
-    "getInTouch": "Falar com especialista"
+    "subtitle": "Gestão autônoma de pátio, balanças, armazéns e operações portuárias",
+    "viewServices": "Conheça",
+    "getInTouch": "Diagnóstico gratuito de 30 minutos",
+    "diagnosticSupport": "Conversamos sobre a sua operação e mostramos onde estão as filas, as esperas e os erros manuais — sem compromisso."
   },
   "about": {
     "heading": "Por que a imblue?",
-    "subheading": "Nosso nome vem da economia azul",
-    "imageAlt": "Tecnologia portuária",
+    "subheading": "Nascemos da Economia Azul!",
+    "imageAlt": "Tecnologia para portos e armazéns",
     "loadingMap": "Carregando mapa...",
-    "para1": "Desenvolvemos softwares sob medida para portos, terminais e armazéns. O foco é simples: cortar filas, esperas e desperdícios.",
+    "para1": "Desenvolvemos blue softwares sob medida para portos, terminais e armazéns. O foco é simples: aumentar a produtividade cortando filas, esperas e desperdícios.",
+    "customHighlight": "Não é um sistema pronto nem alugado: é feito sob medida, definido e adaptado à sua operação.",
     "point1Title": "Economia azul",
-    "point1Desc": "Menos tempo de espera, sem papel e maior produtividade.",
+    "point1Desc": "Menos tempo de espera, sem papel e mais produtividade.",
     "point2Title": "Sob medida",
     "point2Desc": "Não é um sistema engessado: adaptamos o sistema à sua rotina.",
     "point3Title": "Pioneirismo",
     "point3Desc": "Criadores do primeiro agendamento de cargas do Brasil.",
     "mapTitle": "Nossa presença pelo Brasil",
-    "mapSubtitle": "Atendendo os principais portos e corredores logísticos do país"
+    "mapSubtitle": "Operações em 6 portos e corredores logísticos do país"
   },
   "services": {
     "heading": "Soluções",
     "subheading": "O que entregamos junto com o software",
-    "customTitle": "Desenvolvimento sob medida",
-    "customDesc": "Telas, regras e relatórios feitos para a sua operação.",
-    "integrationTitle": "Conectado ao campo",
+    "customTitle": "Sob medida",
+    "customDesc": "Telas, funcionalidades, indicadores e relatório feitos para a sua operação.",
+    "integrationTitle": "Conectado à operação",
     "integrationDesc": "Guindastes, esteiras, telemetria, navios, portarias, cancelas, catracas, balanças rodoviárias e ferroviárias, reconhecimento facial e leitura de placas.",
-    "consultancyTitle": "Consultoria em economia azul",
-    "consultancyDesc": "Apoio prático para cortar filas, esperas e desperdícios na operação."
+    "consultancyTitle": "Economia azul",
+    "consultancyDesc": "Apoio prático para aumentar a produtividade, cortar filas, esperas e desperdícios na operação."
   },
   "portfolio": {
-    "pageTitle": "Nossos softwares | imblue",
-    "pageDescription": "Sistemas sob medida da imblue para operação portuária, pátio, armazéns, balanças e terminais de recebimento de grãos e fertilizantes.",
-    "title": "Nossos softwares",
-    "subtitle": "Dois sistemas sob medida: um para operação portuária e outro para pátio, armazéns e recebimento de grãos",
+    "pageTitle": "imblue | blue softwares",
+    "pageDescription": "Sistemas sob medida da imblue para operação portuária, pátio, armazéns, balanças e terminais de recebimento de grãos.",
+    "title": "Nossos blue softwares",
+    "subtitle": "Sua operação sob medida: blue softwares para operação portuária e para gestão de pátio, armazéns e recebimento de grãos",
+    "customNotice": "Cada blue software é adaptado aos seus processos — não é um sistema pronto e alugado.",
     "exploreButton": "Ver módulos",
     "portOps": {
       "tabLabel": "Operação portuária",
       "badge": "ETA automático pela posição real do navio",
-      "imageAlt": "Operações portuárias no Porto de Rio Grande",
-      "title": "Software de operação portuária",
+      "imageAlt": "Operações portuárias",
+      "title": "Blue software de operação portuária",
       "whoForLabel": "Para quem é",
-      "whoForText": "Operadores portuários (grãos e fertilizantes).",
+      "whoForText": "Operadores portuários.",
       "connectsLabel": "O que ele conecta",
       "connectsText": "Equipamentos, guindastes, esteiras, telemetria, autoridades portuárias e navios.",
       "autonomousLabel": "O que ele faz sozinho",
-      "autonomousText": "Captura a posição real de cada navio para atualizar o ETA sozinho e envia alertas automáticos via WhatsApp.",
+      "autonomousText": "Conecta equipamentos e gerencia a operação portuária de forma autônoma. Além disso, captura a posição real de cada navio para atualizar o ETA sozinho e envia alertas automáticos via WhatsApp.",
       "painLabel": "Qual dor resolve",
-      "painText": "Sem previsão manual de chegada, berço ocioso ou planilhas."
+      "painText": "Controle total da operação portuária, previsibilidade do lineup e eliminação de planilhas."
     },
     "yardMgmt": {
       "tabLabel": "Armazenagem",
-      "badge": "1º agendamento de cargas do Brasil — operação autônoma",
+      "badge": "1º agendamento de cargas do Brasil",
       "imageAlt": "Caminhões descarregando grãos em terminal",
-      "title": "Software de gestão de pátio, armazéns, balanças e terminais de recebimento de grãos",
+      "title": "Blue software de gestão de pátio, armazéns, balanças e terminais de recebimento de grãos",
       "whoForLabel": "Para quem é",
-      "whoForText": "Terminais portuários e retroportuários, cooperativas, cerealistas, armazéns, silos e indústrias que recebem grãos ou fertilizantes por caminhão.",
+      "whoForText": "Terminais portuários, retroportuários, cooperativas, cerealistas, armazéns, silos e indústrias que recebem grãos ou fertilizantes.",
       "connectsLabel": "O que ele conecta",
       "connectsText": "Portaria, cancelas, catracas, balanças rodoviárias e ferroviárias, reconhecimento facial e leitura de placas.",
       "autonomousLabel": "O que ele faz sozinho",
-      "autonomousText": "Agenda cargas (criamos o primeiro agendamento de cargas do Brasil, com mais experiência nisso do que qualquer outra empresa no país), reconhece o motorista pela face, lê placas com redes neurais próprias, aciona cancelas e catracas e registra pesagens sem intervenção manual.",
+      "autonomousText": "Agenda cargas (criamos o primeiro agendamento de cargas do Brasil, com mais experiência nisso do que qualquer outra empresa no país), reconhecimento facial, lê placas com redes neurais próprias, aciona cancelas e catracas e registra pesagens autônomas.",
       "painLabel": "Qual dor resolve",
-      "painText": "Acaba com filas de caminhões, gargalos na portaria e erros manuais de pesagem."
+      "painText": "Acaba com filas de caminhões, gargalos na portaria, erros manuais de pesagem e desvios."
     },
-    "portOpsTitle": "Software de operação portuária",
-    "portOpsSubtitle": "Módulos sob medida para atracações, equipamentos e produtividade em portos",
-    "productMgmtTitle": "Software de gestão de pátio, armazéns, balanças e terminais de recebimento de grãos",
+    "portOpsTitle": "Blue software de operação portuária",
+    "portOpsSubtitle": "Módulos sob medida para atracações, equipamentos e maior produtividade",
+    "productMgmtTitle": "Blue software de gestão de pátio, armazéns, balanças e terminais de recebimento de grãos",
     "productMgmtSubtitle": "Módulos para agendamento, portaria autônoma, balanças, silos e armazéns",
     "commercialTitle": "Ferramentas comerciais",
-    "commercialDescFull": "Contratos, tabelas de preço e faturamento adaptados às regras de grãos e fertilizantes.",
-    "shipLineupTitle": "Lineup de navios e ETA automático",
+    "commercialDescFull": "Tabelas de preço, análise de perdas e KPIs comerciais adaptados às regras de negócio.",
+    "shipLineupTitle": "Lineup de navios",
     "shipLineupDescFull": "Captura a posição real de cada navio para atualizar o ETA sozinho e organizar a atracação.",
-    "operationControlTitle": "Controle de operações e equipamentos",
-    "operationControlDesc": "Ligado a guindastes, esteiras e telemetria para acompanhar embarque e descarga sem apontamento manual.",
+    "operationControlTitle": "Controle de operações",
+    "operationControlDesc": "Ligado a guindastes, esteiras e telemetria para acompanhar a operação sem precisar de planilhas.",
     "whatsappTitle": "Notificações no WhatsApp",
-    "whatsappDesc": "Avisos automáticos de mudanças de ETA, atracação e pesagens para equipes e clientes.",
-    "mobileTitle": "Aplicativo móvel em tempo real",
-    "mobileDesc": "Acompanhe navios, caminhões, guindastes e esteiras direto do celular ou tablet.",
-    "storageTitle": "Armazenagem em silos e armazéns",
-    "storageDescFull": "Controle de capacidade, estoques, umidade e segregação entre grãos e fertilizantes.",
+    "whatsappDesc": "Avisos automáticos de mudanças de ETA, atracação e pesagens.",
+    "mobileTitle": "Aplicativo móvel",
+    "mobileDesc": "Acompanhe a operação direto do celular ou tablet.",
+    "storageTitle": "Armazenagem",
+    "storageDescFull": "Controle de capacidade, estoques e segregação de produtos.",
     "schedulingTitle": "Agendamento pioneiro de cargas",
-    "schedulingDesc": "O primeiro agendamento de cargas do Brasil, organizando janelas de chegada sem formar filas.",
+    "schedulingDesc": "O primeiro agendamento de cargas do Brasil, eliminando filas e aumentando a produtividade.",
     "receivingTitle": "Portaria autônoma e balanças",
     "receivingDescFull": "Reconhecimento facial do motorista, leitura de placas por redes neurais próprias, cancelas, catracas e balanças rodoviárias e ferroviárias.",
     "transfersTitle": "Transferências e movimentações internas",
     "transfersDesc": "Rastreabilidade entre silos, armazéns, moegas e expedição com registro automático.",
-    "ctaTitle": "Quer ver funcionando na sua operação?",
-    "ctaSubtitle": "Conversamos sobre a sua operação e montamos o software para o seu porto, terminal ou armazém",
-    "ctaButton": "Falar com especialista"
+    "ctaTitle": "Agendar diagnóstico gratuito de 30 minutos",
+    "ctaSubtitle": "Conversamos sobre a sua operação e mostramos onde estão as filas, as esperas e os erros manuais — sem compromisso.",
+    "ctaButton": "Agendar diagnóstico gratuito de 30 minutos"
+  },
+  "results": {
+    "heading": "Resultados sem expor clientes",
+    "subtitle": "Operações em 6 portos e criadores do primeiro agendamento de cargas do Brasil",
+    "cases": [
+      {
+        "operationType": "Operador portuário de grãos e fertilizantes",
+        "headline": "Mais produtividade e mais planejamento.",
+        "paragraphs": [
+          "Antes, o operador contratava gente para digitar pesos de caminhão e de draft, e o cliente só recebia o relatório depois do fechamento de cada turno. A operação já tinha acontecido, e a informação chegava atrasada.",
+          "Antes mesmo de a operação portuária iniciar, nossos blue softwares se conectam aos navios do lineup para buscarem informações atualizadas deles — coordenadas geográficas, velocidade, status e ETA atualizado, permitindo maior previsibilidade ao operador.",
+          "Durante a operação, nossos blue softwares se conectam sozinhos a equipamentos da operação, às balanças, ao próprio navio e também às autoridades portuárias e alfandegárias, acompanhando diretamente a operação, em tempo real, sem interferir nela. Cada avanço — pesagem, embarque, descarga, SOF — chega por WhatsApp na hora, para o operador e para o cliente."
+        ],
+        "result": "Resultado: mais produtividade e mais planejamento. O operador portuário sabe o que está acontecendo enquanto realmente acontece, e o cliente acompanha a própria carga em tempo real, sem esperar o fim do turno."
+      },
+      {
+        "operationType": "Terminal de recebimento de grãos por caminhão",
+        "headline": "Isso não é teoria. É de 2007.",
+        "paragraphs": [
+          "Em 2007, o primeiro agendamento de cargas do Brasil já organizava recebimento, armazenagem e expedição por turnos, com capacidade conhecida por turno — e eliminou filas e tempo de espera, com economia de R$ 19 milhões a exportadores só até julho daquele ano.",
+          "A maioria dos terminais já tem um agendamento hoje. A fila continua porque a maioria dos agendamentos não enxerga o todo. Ele marca um horário, mas não sabe o que o terminal realmente consegue receber naquele horário.",
+          "No nosso agendamento, o motorista nem precisa parar na portaria. O sistema pega a foto dele pela CNH e já deixa o reconhecimento facial apto no destino que ele deve chegar. Rosto do motorista + placa do veículo: só entra quem está agendado, com o motorista certo, no veículo certo.",
+          "Faça a conta: se o terminal recebe 200 caminhões a cada 6 horas, e um cadastro médio na portaria leva 5 minutos, são 1.000 minutos — mais de 16 horas só cadastrando motorista, a cada 6 horas de operação. E as balanças rodoviárias e ferroviárias pesam e registram sozinhas, sem balanceiro."
+        ],
+        "result": "Resultado: fila no lugar certo — no sistema, não na estrada."
+      },
+      {
+        "operationType": "Armazém / silo de cooperativa, cerealista ou indústria do interior",
+        "headline": "Controle total: o que entra e o que sai.",
+        "paragraphs": [
+          "A balança é a fonte da verdade: o sistema comanda a pesagem, então sabe tudo o que entra e tudo o que sai. Ele controla a armazenagem, os estoques, as remoções e movimentações internas e as transferências — as vendas — de cada produto.",
+          "No interior, o problema raramente é só a fila. É não saber o que está entrando, com que qualidade, e para onde vai depois.",
+          "Como o agendamento já sabe tudo antes do caminhão chegar — quem vem, com o quê, quando e quanto — a classificação do produto fica mais robusta, mesmo quando é terceirizada. E como o controle de qualidade está integrado ao controle de estoque, a decisão de segregação, quando precisa acontecer, é instantânea. Não é depois da análise, nem depois da descarga. É na hora."
+        ],
+        "result": "Resultado: não há carga que entra ou sai sem registro. O desvio não tem por onde passar, os tempos ficam sob controle e o armazém passa a ser gerenciado pelo sistema, não pela memória de quem está no pátio."
+      }
+    ]
   },
   "contact": {
-    "heading": "Fale conosco",
+    "heading": "Agendar diagnóstico gratuito de 30 minutos",
+    "diagnosticSupport": "Conversamos sobre a sua operação e mostramos onde estão as filas, as esperas e os erros manuais — sem compromisso.",
     "slogan": "Estamos prontos para deixar tudo mais azul!",
     "nameLabel": "Nome *",
     "namePlaceholder": "Seu nome",
@@ -117,7 +159,7 @@
     "messageLabel": "Mensagem *",
     "messagePlaceholder": "Conte-nos sobre a sua operação...",
     "consent": "Autorizo este site a armazenar meus dados para que possam responder à minha solicitação. *",
-    "submit": "Enviar",
+    "submit": "Agendar diagnóstico gratuito de 30 minutos",
     "sending": "Enviando...",
     "successTitle": "Mensagem enviada com sucesso!",
     "successDesc": "Retornaremos em breve.",
@@ -147,7 +189,7 @@
     "location": "Rio Grande, RS, Brasil"
   },
   "notFound": {
-    "pageTitle": "Página não encontrada | imblue",
+    "pageTitle": "imblue | blue softwares",
     "description": "A página solicitada não foi encontrada.",
     "message": "Ops! Página não encontrada",
     "returnHome": "Voltar para o início"

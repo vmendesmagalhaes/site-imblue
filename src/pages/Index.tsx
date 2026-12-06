@@ -6,6 +6,7 @@ import { Hero } from "@/components/Hero";
 import { About } from "@/components/About";
 import { Services } from "@/components/Services";
 import { PortfolioSection } from "@/components/PortfolioSection";
+import { ResultsSection } from "@/components/ResultsSection";
 import { ContactForm } from "@/components/ContactForm";
 import { Footer } from "@/components/Footer";
 import { usePageMeta } from "@/hooks/use-page-meta";
@@ -34,6 +35,7 @@ const Index = () => {
         <About />
         <Services />
         <PortfolioSection />
+        <ResultsSection />
         <ContactForm />
       </main>
       <Footer />

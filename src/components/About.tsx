@@ -44,12 +44,15 @@ export const About = () => {
 
             {/* Content */}
             <div className="space-y-6 md:space-y-8">
-              <div>
+              <div className="space-y-4">
                 <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
                   <Trans
                     i18nKey="about.para1"
                     components={{ b: <span className="font-semibold text-primary" /> }}
                   />
+                </p>
+                <p className="rounded-xl border-l-4 border-primary bg-primary/10 px-4 py-3 text-base md:text-lg font-semibold text-foreground leading-relaxed">
+                  {t("about.customHighlight")}
                 </p>
               </div>
 

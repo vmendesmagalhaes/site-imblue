@@ -53,6 +53,9 @@ const Portfolio = () => {
               <p className="text-xl font-montserrat font-medium text-muted-foreground">
                 {t("portfolio.subtitle")}
               </p>
+              <p className="mt-3 text-sm sm:text-base font-semibold text-primary">
+                {t("portfolio.customNotice")}
+              </p>
             </div>
           </div>
         </section>
@@ -280,8 +283,11 @@ const Portfolio = () => {
               <h2 className="text-3xl md:text-4xl font-nunito font-extrabold mb-6 text-foreground">
                 {t("portfolio.ctaTitle")}
               </h2>
-              <p className="text-xl font-montserrat font-medium text-muted-foreground mb-8">
+              <p className="text-xl font-montserrat font-medium text-muted-foreground mb-3">
                 {t("portfolio.ctaSubtitle")}
+              </p>
+              <p className="text-base font-montserrat font-semibold text-primary mb-8">
+                {t("contact.slogan")}
               </p>
               <Link
                 to="/#contact"

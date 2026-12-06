@@ -4,6 +4,7 @@
     "about": "About us",
     "services": "Solutions",
     "portfolio": "Software",
+    "portfolioPage": "Portfolio",
     "contact": "Contact us",
     "skipToContent": "Skip to main content",
     "primaryLabel": "Primary",
@@ -11,21 +12,23 @@
     "toggleMenu": "Toggle menu"
   },
   "hero": {
-    "pageTitle": "imblue | Software for ports and warehouses",
-    "pageDescription": "Blue economy applied to ports and agribusiness: custom software for port operations and yard, warehouse, scale, and grain receiving terminal management.",
+    "pageTitle": "imblue | blue softwares",
+    "pageDescription": "Blue economy applied to ports and agribusiness: custom blue softwares for port operations and yard, warehouse, scale, and grain and fertilizer receiving terminal management.",
     "imageAlt": "Port Operations",
-    "titlePrefix": "Software for ports and ",
+    "titlePrefix": "Blue softwares for ports and ",
     "titleHighlight": "warehouses",
-    "subtitle": "Port operations and autonomous yard, scale, and warehouse management",
+    "subtitle": "Autonomous yard, scale, warehouse, and port operations management",
     "viewServices": "Explore",
-    "getInTouch": "Talk to a specialist"
+    "getInTouch": "Free 30-minute diagnostic",
+    "diagnosticSupport": "We talk through your operation and show where queues, wait times, and manual errors happen — no commitment."
   },
   "about": {
     "heading": "Why imblue?",
-    "subheading": "Our name comes from the blue economy",
-    "imageAlt": "Port Technology",
+    "subheading": "Born from the Blue Economy!",
+    "imageAlt": "Technology for ports and warehouses",
     "loadingMap": "Loading map...",
-    "para1": "We build custom software for ports, terminals, and warehouses. The focus is simple: cut queues, wait times, and waste.",
+    "para1": "We build custom blue softwares for ports, terminals, and warehouses. The focus is simple: boost productivity by cutting queues, wait times, and waste.",
+    "customHighlight": "Not off-the-shelf and not rented software: it is custom-built, defined around and adapted to your operation.",
     "point1Title": "Blue economy",
     "point1Desc": "Less waiting time, paperless workflows, and higher productivity.",
     "point2Title": "Custom-built",
@@ -33,80 +36,119 @@
     "point3Title": "Pioneering",
     "point3Desc": "Creators of Brazil's first cargo scheduling system.",
     "mapTitle": "Our presence across Brazil",
-    "mapSubtitle": "Serving major ports and logistics corridors across Brazil"
+    "mapSubtitle": "Operations across 6 ports and logistics corridors in Brazil"
   },
   "services": {
     "heading": "Solutions",
     "subheading": "What we deliver alongside the software",
-    "customTitle": "Custom development",
-    "customDesc": "Screens, rules, and reports built for your operation.",
-    "integrationTitle": "Connected to the field",
+    "customTitle": "Custom-built",
+    "customDesc": "Screens, features, KPIs, and reports built for your operation.",
+    "integrationTitle": "Connected to your operation",
     "integrationDesc": "Cranes, conveyors, telemetry, vessels, gates, barriers, turnstiles, road and rail scales, facial recognition, and license plate reading.",
-    "consultancyTitle": "Blue economy consultancy",
-    "consultancyDesc": "Practical support to cut queues, wait times, and waste across your operation."
+    "consultancyTitle": "Blue economy",
+    "consultancyDesc": "Practical support to boost productivity and cut queues, wait times, and waste across your operation."
   },
   "portfolio": {
-    "pageTitle": "Our software | imblue",
-    "pageDescription": "Custom-built imblue systems for port operations, yards, warehouses, scales, and grain and fertilizer receiving terminals.",
-    "title": "Our software",
-    "subtitle": "Two custom-built systems: one for port operations and one for yards, warehouses, and grain receiving",
+    "pageTitle": "imblue | blue softwares",
+    "pageDescription": "Custom-built imblue systems for port operations, yards, warehouses, scales, and grain receiving terminals.",
+    "title": "Our blue softwares",
+    "subtitle": "Your operation custom-built: blue softwares for port operations and for yard, warehouse, and grain receiving management",
+    "customNotice": "Each blue software is adapted to your processes — not off-the-shelf and not rented.",
     "exploreButton": "View modules",
     "portOps": {
       "tabLabel": "Port operations",
       "badge": "Automatic ETA from real vessel position",
-      "imageAlt": "Port operations at Porto de Rio Grande",
-      "title": "Port operations software",
+      "imageAlt": "Port operations",
+      "title": "Port operations blue software",
       "whoForLabel": "Who it is for",
-      "whoForText": "Port operators (grain and fertilizers).",
+      "whoForText": "Port operators.",
       "connectsLabel": "What it connects",
       "connectsText": "Equipment, cranes, conveyors, telemetry, port authorities, and vessels.",
       "autonomousLabel": "What it does autonomously",
-      "autonomousText": "Captures each vessel's real position to update ETA automatically and sends automated WhatsApp alerts.",
+      "autonomousText": "Connects equipment and manages port operations autonomously. In addition, it captures each vessel's real position to update ETA automatically and sends automated WhatsApp alerts.",
       "painLabel": "What problem it solves",
-      "painText": "No manual arrival estimates, idle berths, or spreadsheets."
+      "painText": "Total control of port operations, lineup predictability, and elimination of spreadsheets."
     },
     "yardMgmt": {
       "tabLabel": "Warehousing",
-      "badge": "Brazil's 1st cargo scheduling — autonomous operation",
+      "badge": "Brazil's 1st cargo scheduling",
       "imageAlt": "Trucks unloading grain at terminal",
-      "title": "Yard, warehouse, scale, and grain receiving terminal management software",
+      "title": "Yard, warehouse, scale, and grain receiving terminal management blue software",
       "whoForLabel": "Who it is for",
-      "whoForText": "Port and inland terminals, cooperatives, grain traders, warehouses, silos, and plants receiving grain or fertilizers by truck.",
+      "whoForText": "Port and inland terminals, cooperatives, grain traders, warehouses, silos, and plants receiving grain or fertilizers.",
       "connectsLabel": "What it connects",
       "connectsText": "Gates, barriers, turnstiles, road and rail scales, facial recognition, and license plate reading.",
       "autonomousLabel": "What it does autonomously",
-      "autonomousText": "Schedules loads (we built Brazil's first cargo scheduling system, with more experience in this than any other company in the country), identifies drivers by face, reads plates with proprietary neural networks, triggers barriers and turnstiles, and logs weights automatically.",
+      "autonomousText": "Schedules loads (we built Brazil's first cargo scheduling system, with more experience in this than any other company in the country), facial recognition, reads plates with proprietary neural networks, triggers barriers and turnstiles, and logs weights autonomously.",
       "painLabel": "What problem it solves",
-      "painText": "Eliminates truck queues, gate bottlenecks, and manual weighing errors."
+      "painText": "Eliminates truck queues, gate bottlenecks, manual weighing errors, and shrinkage."
     },
-    "portOpsTitle": "Port operations software",
-    "portOpsSubtitle": "Custom modules for berthing, equipment, and port productivity",
-    "productMgmtTitle": "Yard, warehouse, scale, and grain receiving terminal management software",
+    "portOpsTitle": "Port operations blue software",
+    "portOpsSubtitle": "Custom modules for berthing, equipment, and higher productivity",
+    "productMgmtTitle": "Yard, warehouse, scale, and grain receiving terminal management blue software",
     "productMgmtSubtitle": "Modules for scheduling, autonomous gates, scales, silos, and warehouses",
     "commercialTitle": "Commercial tools",
-    "commercialDescFull": "Contracts, pricing tables, and billing adapted to grain and fertilizer rules.",
-    "shipLineupTitle": "Ship lineup and automatic ETA",
+    "commercialDescFull": "Pricing tables, loss analysis, and commercial KPIs adapted to business rules.",
+    "shipLineupTitle": "Ship lineup",
     "shipLineupDescFull": "Captures each vessel's real position to update ETA automatically and optimize berthing.",
-    "operationControlTitle": "Operations and equipment control",
-    "operationControlDesc": "Connected to cranes, conveyors, and telemetry to track loading and unloading without manual logging.",
+    "operationControlTitle": "Operations control",
+    "operationControlDesc": "Connected to cranes, conveyors, and telemetry to track the operation without needing spreadsheets.",
     "whatsappTitle": "WhatsApp notifications",
-    "whatsappDesc": "Automated alerts for ETA changes, berthing status, and weighing sent to teams and clients.",
-    "mobileTitle": "Real-time mobile application",
-    "mobileDesc": "Track vessels, trucks, cranes, and conveyors straight from a smartphone or tablet.",
-    "storageTitle": "Silo and warehouse storage",
-    "storageDescFull": "Control capacity, inventory, moisture, and segregation between grain and fertilizers.",
+    "whatsappDesc": "Automated alerts for ETA changes, berthing status, and weighing.",
+    "mobileTitle": "Mobile application",
+    "mobileDesc": "Track the operation straight from a smartphone or tablet.",
+    "storageTitle": "Warehousing",
+    "storageDescFull": "Control capacity, inventory, and product segregation.",
     "schedulingTitle": "Pioneering cargo scheduling",
-    "schedulingDesc": "Brazil's first cargo scheduling system, organizing arrival slots without queues.",
+    "schedulingDesc": "Brazil's first cargo scheduling system, eliminating queues and boosting productivity.",
     "receivingTitle": "Autonomous gate and scales",
     "receivingDescFull": "Driver facial recognition, proprietary neural-network plate reading, barriers, turnstiles, and road and rail scales.",
     "transfersTitle": "Internal transfers and movements",
     "transfersDesc": "Traceability across silos, warehouses, hoppers, and shipping with automated logging.",
-    "ctaTitle": "Want to see it in your operation?",
-    "ctaSubtitle": "Let's discuss your operation and build software for your port, terminal, or warehouse",
-    "ctaButton": "Talk to a specialist"
+    "ctaTitle": "Schedule a free 30-minute diagnostic",
+    "ctaSubtitle": "We talk through your operation and show where queues, wait times, and manual errors happen — no commitment.",
+    "ctaButton": "Schedule a free 30-minute diagnostic"
+  },
+  "results": {
+    "heading": "Results without exposing clients",
+    "subtitle": "Operations across 6 ports and creators of Brazil's first cargo scheduling system",
+    "cases": [
+      {
+        "operationType": "Grain and fertilizer port operator",
+        "headline": "More productivity and better planning.",
+        "paragraphs": [
+          "Previously, the operator hired staff to type truck and draft weights, and the client only received the report after each shift closed. The operation had already happened, and information arrived late.",
+          "Even before the port operation begins, our blue software connects to vessels in the lineup to fetch updated data — geographic coordinates, speed, status, and updated ETA, giving the operator greater predictability.",
+          "During the operation, our blue software connects autonomously to operational equipment, scales, the vessel itself, and port and customs authorities, tracking the operation directly in real time without interfering with it. Every milestone — weighing, loading, unloading, SOF — arrives via WhatsApp immediately for both the operator and the client."
+        ],
+        "result": "Result: more productivity and better planning. The port operator knows what is happening while it actually happens, and the client tracks their own cargo in real time without waiting for the shift to end."
+      },
+      {
+        "operationType": "Truck grain receiving terminal",
+        "headline": "This is not theory. It has been running since 2007.",
+        "paragraphs": [
+          "In 2007, Brazil's first cargo scheduling system already organized receiving, storage, and dispatch by shifts, with known capacity per shift — eliminating queues and wait times, saving exporters R$ 19 million by July of that year alone.",
+          "Most terminals already have scheduling today. The queue remains because most scheduling tools do not see the whole picture. They book a time slot, but do not know what the terminal can actually receive in that slot.",
+          "With our scheduling, the driver does not even need to stop at the gate. The system captures their photo from their driver's license and enables facial recognition at their destination. Driver's face + vehicle plate: only scheduled loads enter, with the right driver in the right vehicle.",
+          "Do the math: if a terminal receives 200 trucks every 6 hours, and an average gate registration takes 5 minutes, that is 1,000 minutes — over 16 hours just registering drivers every 6 hours of operation. And road and rail scales weigh and record automatically, with no scale operator."
+        ],
+        "result": "Result: queues in the right place — in the system, not on the road."
+      },
+      {
+        "operationType": "Cooperative, grain trader, or inland industrial warehouse / silo",
+        "headline": "Total control: what comes in and what goes out.",
+        "paragraphs": [
+          "The scale is the source of truth: the system commands weighing, so it knows everything that enters and everything that leaves. It controls storage, inventory, internal transfers and movements, and sales transfers for each product.",
+          "Inland, the problem is rarely just the queue. It is not knowing what is coming in, with what quality, and where it goes next.",
+          "Because scheduling already knows everything before the truck arrives — who is coming, with what, when, and how much — product grading becomes more reliable, even when outsourced. And because quality control is integrated with inventory control, segregation decisions happen instantaneously when needed. Not after lab analysis, not after unloading. Immediately."
+        ],
+        "result": "Result: no load enters or leaves unrecorded. Shrinkage has nowhere to slip through, times stay under control, and the warehouse is managed by the system rather than by the memory of whoever is in the yard."
+      }
+    ]
   },
   "contact": {
-    "heading": "Contact us",
+    "heading": "Schedule a free 30-minute diagnostic",
+    "diagnosticSupport": "We talk through your operation and show where queues, wait times, and manual errors happen — no commitment.",
     "slogan": "We are ready to blue you!",
     "nameLabel": "Name *",
     "namePlaceholder": "Your name",
@@ -117,7 +159,7 @@
     "messageLabel": "Message *",
     "messagePlaceholder": "Tell us about your operation...",
     "consent": "I allow this website to store my submission so they can respond to my inquiry. *",
-    "submit": "Submit",
+    "submit": "Schedule a free 30-minute diagnostic",
     "sending": "Sending...",
     "successTitle": "Message sent successfully!",
     "successDesc": "We'll get back to you soon.",
@@ -147,7 +189,7 @@
     "location": "Rio Grande, RS, Brazil"
   },
   "notFound": {
-    "pageTitle": "Page not found | imblue",
+    "pageTitle": "imblue | blue softwares",
     "description": "The requested page could not be found.",
     "message": "Oops! Page not found",
     "returnHome": "Return to home"
