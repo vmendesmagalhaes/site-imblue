@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
+import { BlueText } from "@/components/BlueText";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { usePageMeta } from "@/hooks/use-page-meta";
 import { Package, Ship, Smartphone, MessageSquare, Calendar, Truck, Warehouse, RefreshCw, Gauge } from "lucide-react";
@@ -48,10 +49,10 @@ const Portfolio = () => {
           <div className="container mx-auto px-4">
             <div className="max-w-3xl mx-auto text-center animate-fade-in">
               <h1 className="text-fluid-h1 font-nunito font-extrabold mb-6 text-foreground">
-                {t("portfolio.title")}
+                <BlueText text={t("portfolio.title")} highlightClassName="text-primary" />
               </h1>
               <p className="text-xl font-montserrat font-medium text-muted-foreground">
-                {t("portfolio.subtitle")}
+                <BlueText text={t("portfolio.subtitle")} />
               </p>
               <p className="mt-3 text-sm sm:text-base font-semibold text-primary">
                 {t("portfolio.customNotice")}
@@ -89,7 +90,7 @@ const Portfolio = () => {
                   </div>
                 </div>
                 <h2 className="text-3xl md:text-4xl font-nunito font-extrabold mb-3 text-foreground">
-                  {t("portfolio.portOpsTitle")}
+                  <BlueText text={t("portfolio.portOpsTitle")} highlightClassName="text-primary" />
                 </h2>
                 <p className="text-lg font-montserrat font-medium text-muted-foreground">
                   {t("portfolio.portOpsSubtitle")}
@@ -201,7 +202,7 @@ const Portfolio = () => {
                   </div>
                 </div>
                 <h2 className="text-3xl md:text-4xl font-nunito font-extrabold mb-3 text-foreground">
-                  {t("portfolio.productMgmtTitle")}
+                  <BlueText text={t("portfolio.productMgmtTitle")} highlightClassName="text-primary" />
                 </h2>
                 <p className="text-lg font-montserrat font-medium text-muted-foreground">
                   {t("portfolio.productMgmtSubtitle")}

@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { Card, CardContent } from "@/components/ui/card";
 import { Reveal } from "./Reveal";
+import { BlueText } from "./BlueText";
 
 interface ResultCase {
   operationType: string;
@@ -58,12 +59,18 @@ export const ResultsSection = () => {
 
                       <div className="space-y-3 text-sm sm:text-base text-muted-foreground leading-relaxed">
                         {item.paragraphs.map((paragraph, pIndex) => (
-                          <p key={pIndex}>{paragraph}</p>
+                          <p key={pIndex}>
+                            <BlueText text={paragraph} />
+                          </p>
                         ))}
                       </div>
 
                       <p className="rounded-xl bg-muted/50 border border-border/70 px-4 py-3 text-sm sm:text-base font-semibold text-foreground leading-relaxed">
-                        {item.result}
+                        <BlueText
+                          text={item.result}
+                          highlightClassName="text-primary font-bold"
+                          extraPattern={/\b(Resultado|Result):/gi}
+                        />
                       </p>
                     </CardContent>
                   </Card>

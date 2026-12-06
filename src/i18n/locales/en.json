@@ -19,8 +19,8 @@
     "titleHighlight": "warehouses",
     "subtitle": "Autonomous yard, scale, warehouse, and port operations management",
     "viewServices": "Explore",
-    "getInTouch": "Free 30-minute diagnostic",
-    "diagnosticSupport": "We talk through your operation and show where queues, wait times, and manual errors happen — no commitment."
+    "getInTouch": "Schedule a free 30-minute diagnostic",
+    "diagnosticSupport": "We talk through your operation and show where queues, wait times, and manual errors happen — at no cost and with no commitment. In 30 minutes, you leave with a clear diagnosis of what can improve."
   },
   "about": {
     "heading": "Why imblue?",
@@ -75,7 +75,7 @@
       "imageAlt": "Trucks unloading grain at terminal",
       "title": "Yard, warehouse, scale, and grain receiving terminal management blue software",
       "whoForLabel": "Who it is for",
-      "whoForText": "Port and inland terminals, cooperatives, grain traders, warehouses, silos, and plants receiving grain or fertilizers.",
+      "whoForText": "Port and inland terminals, cooperatives, grain traders, warehouses, silos, and plants receiving grain.",
       "connectsLabel": "What it connects",
       "connectsText": "Gates, barriers, turnstiles, road and rail scales, facial recognition, and license plate reading.",
       "autonomousLabel": "What it does autonomously",
@@ -106,7 +106,7 @@
     "transfersTitle": "Internal transfers and movements",
     "transfersDesc": "Traceability across silos, warehouses, hoppers, and shipping with automated logging.",
     "ctaTitle": "Schedule a free 30-minute diagnostic",
-    "ctaSubtitle": "We talk through your operation and show where queues, wait times, and manual errors happen — no commitment.",
+    "ctaSubtitle": "We talk through your operation and show where queues, wait times, and manual errors happen — at no cost and with no commitment. In 30 minutes, you leave with a clear diagnosis of what can improve.",
     "ctaButton": "Schedule a free 30-minute diagnostic"
   },
   "results": {
@@ -132,13 +132,13 @@
           "With our scheduling, the driver does not even need to stop at the gate. The system captures their photo from their driver's license and enables facial recognition at their destination. Driver's face + vehicle plate: only scheduled loads enter, with the right driver in the right vehicle.",
           "Do the math: if a terminal receives 200 trucks every 6 hours, and an average gate registration takes 5 minutes, that is 1,000 minutes — over 16 hours just registering drivers every 6 hours of operation. And road and rail scales weigh and record automatically, with no scale operator."
         ],
-        "result": "Result: queues in the right place — in the system, not on the road."
+        "result": "Result: queues in the right place — on the schedule, not on the road."
       },
       {
         "operationType": "Cooperative, grain trader, or inland industrial warehouse / silo",
         "headline": "Total control: what comes in and what goes out.",
         "paragraphs": [
-          "The scale is the source of truth: the system commands weighing, so it knows everything that enters and everything that leaves. It controls storage, inventory, internal transfers and movements, and sales transfers for each product.",
+          "The scale is the source of truth: the system commands weighing, so it knows everything that enters and everything that leaves. Each weighing generates an automatic record that cannot be deleted or altered afterward. It controls storage, inventory, internal transfers and movements, and sales transfers for each product.",
           "Inland, the problem is rarely just the queue. It is not knowing what is coming in, with what quality, and where it goes next.",
           "Because scheduling already knows everything before the truck arrives — who is coming, with what, when, and how much — product grading becomes more reliable, even when outsourced. And because quality control is integrated with inventory control, segregation decisions happen instantaneously when needed. Not after lab analysis, not after unloading. Immediately."
         ],
@@ -148,7 +148,7 @@
   },
   "contact": {
     "heading": "Schedule a free 30-minute diagnostic",
-    "diagnosticSupport": "We talk through your operation and show where queues, wait times, and manual errors happen — no commitment.",
+    "diagnosticSupport": "We talk through your operation and show where queues, wait times, and manual errors happen — at no cost and with no commitment. In 30 minutes, you leave with a clear diagnosis of what can improve.",
     "slogan": "We are ready to blue you!",
     "nameLabel": "Name *",
     "namePlaceholder": "Your name",

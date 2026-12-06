@@ -19,8 +19,8 @@
     "titleHighlight": "armazéns",
     "subtitle": "Gestão autônoma de pátio, balanças, armazéns e operações portuárias",
     "viewServices": "Conheça",
-    "getInTouch": "Diagnóstico gratuito de 30 minutos",
-    "diagnosticSupport": "Conversamos sobre a sua operação e mostramos onde estão as filas, as esperas e os erros manuais — sem compromisso."
+    "getInTouch": "Agendar diagnóstico gratuito de 30 minutos",
+    "diagnosticSupport": "Conversamos sobre a sua operação e mostramos onde estão as filas, as esperas e os erros manuais — sem custo e sem compromisso. Em 30 minutos, você sai com um diagnóstico claro do que pode melhorar."
   },
   "about": {
     "heading": "Por que a imblue?",
@@ -75,7 +75,7 @@
       "imageAlt": "Caminhões descarregando grãos em terminal",
       "title": "Blue software de gestão de pátio, armazéns, balanças e terminais de recebimento de grãos",
       "whoForLabel": "Para quem é",
-      "whoForText": "Terminais portuários, retroportuários, cooperativas, cerealistas, armazéns, silos e indústrias que recebem grãos ou fertilizantes.",
+      "whoForText": "Terminais portuários, retroportuários, cooperativas, cerealistas, armazéns, silos e indústrias que recebem grãos.",
       "connectsLabel": "O que ele conecta",
       "connectsText": "Portaria, cancelas, catracas, balanças rodoviárias e ferroviárias, reconhecimento facial e leitura de placas.",
       "autonomousLabel": "O que ele faz sozinho",
@@ -106,7 +106,7 @@
     "transfersTitle": "Transferências e movimentações internas",
     "transfersDesc": "Rastreabilidade entre silos, armazéns, moegas e expedição com registro automático.",
     "ctaTitle": "Agendar diagnóstico gratuito de 30 minutos",
-    "ctaSubtitle": "Conversamos sobre a sua operação e mostramos onde estão as filas, as esperas e os erros manuais — sem compromisso.",
+    "ctaSubtitle": "Conversamos sobre a sua operação e mostramos onde estão as filas, as esperas e os erros manuais — sem custo e sem compromisso. Em 30 minutos, você sai com um diagnóstico claro do que pode melhorar.",
     "ctaButton": "Agendar diagnóstico gratuito de 30 minutos"
   },
   "results": {
@@ -132,13 +132,13 @@
           "No nosso agendamento, o motorista nem precisa parar na portaria. O sistema pega a foto dele pela CNH e já deixa o reconhecimento facial apto no destino que ele deve chegar. Rosto do motorista + placa do veículo: só entra quem está agendado, com o motorista certo, no veículo certo.",
           "Faça a conta: se o terminal recebe 200 caminhões a cada 6 horas, e um cadastro médio na portaria leva 5 minutos, são 1.000 minutos — mais de 16 horas só cadastrando motorista, a cada 6 horas de operação. E as balanças rodoviárias e ferroviárias pesam e registram sozinhas, sem balanceiro."
         ],
-        "result": "Resultado: fila no lugar certo — no sistema, não na estrada."
+        "result": "Resultado: fila no lugar certo — na agenda, não na estrada."
       },
       {
         "operationType": "Armazém / silo de cooperativa, cerealista ou indústria do interior",
         "headline": "Controle total: o que entra e o que sai.",
         "paragraphs": [
-          "A balança é a fonte da verdade: o sistema comanda a pesagem, então sabe tudo o que entra e tudo o que sai. Ele controla a armazenagem, os estoques, as remoções e movimentações internas e as transferências — as vendas — de cada produto.",
+          "A balança é a fonte da verdade: o sistema comanda a pesagem, então sabe tudo o que entra e tudo o que sai. Cada pesagem gera um registro automático que não pode ser apagado nem alterado depois. Ele controla a armazenagem, os estoques, as remoções e movimentações internas e as transferências — as vendas — de cada produto.",
           "No interior, o problema raramente é só a fila. É não saber o que está entrando, com que qualidade, e para onde vai depois.",
           "Como o agendamento já sabe tudo antes do caminhão chegar — quem vem, com o quê, quando e quanto — a classificação do produto fica mais robusta, mesmo quando é terceirizada. E como o controle de qualidade está integrado ao controle de estoque, a decisão de segregação, quando precisa acontecer, é instantânea. Não é depois da análise, nem depois da descarga. É na hora."
         ],
@@ -148,7 +148,7 @@
   },
   "contact": {
     "heading": "Agendar diagnóstico gratuito de 30 minutos",
-    "diagnosticSupport": "Conversamos sobre a sua operação e mostramos onde estão as filas, as esperas e os erros manuais — sem compromisso.",
+    "diagnosticSupport": "Conversamos sobre a sua operação e mostramos onde estão as filas, as esperas e os erros manuais — sem custo e sem compromisso. Em 30 minutos, você sai com um diagnóstico claro do que pode melhorar.",
     "slogan": "Estamos prontos para deixar tudo mais azul!",
     "nameLabel": "Nome *",
     "namePlaceholder": "Seu nome",

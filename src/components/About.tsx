@@ -5,6 +5,7 @@ import logoIcon from "@/assets/logo-icon.png";
 import portTechImage from "@/assets/port-tech.jpg";
 import portTechImageWebp from "@/assets/port-tech.webp";
 import { Reveal } from "./Reveal";
+import { BlueText } from "./BlueText";
 
 const BrazilMap = lazy(() => import("./BrazilMap").then((m) => ({ default: m.BrazilMap })));
 
@@ -46,13 +47,14 @@ export const About = () => {
             <div className="space-y-6 md:space-y-8">
               <div className="space-y-4">
                 <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
-                  <Trans
-                    i18nKey="about.para1"
-                    components={{ b: <span className="font-semibold text-primary" /> }}
-                  />
+                  <BlueText text={t("about.para1")} />
                 </p>
                 <p className="rounded-xl border-l-4 border-primary bg-primary/10 px-4 py-3 text-base md:text-lg font-semibold text-foreground leading-relaxed">
-                  {t("about.customHighlight")}
+                  <BlueText
+                    text={t("about.customHighlight")}
+                    highlightClassName="text-primary font-bold"
+                    extraPattern={/\b(sob medida|custom-built)\b/gi}
+                  />
                 </p>
               </div>
 

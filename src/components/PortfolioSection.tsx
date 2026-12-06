@@ -9,6 +9,7 @@ import portOperationsWebp from "@/assets/port-operations.webp";
 import soyTrucks from "@/assets/soy-trucks.jpg";
 import soyTrucksWebp from "@/assets/soy-trucks.webp";
 import { Reveal } from "./Reveal";
+import { BlueText } from "./BlueText";
 
 type ProductKey = "portOps" | "yardMgmt";
 
@@ -84,10 +85,10 @@ export const PortfolioSection = () => {
           <Reveal>
             <div className="text-center mb-8 md:mb-12">
               <h2 className="text-fluid-h2 font-nunito font-extrabold mb-4 text-foreground">
-                {t("portfolio.title")}
+                <BlueText text={t("portfolio.title")} highlightClassName="text-primary" />
               </h2>
               <p className="text-base sm:text-lg md:text-xl font-montserrat font-medium text-muted-foreground max-w-3xl mx-auto">
-                {t("portfolio.subtitle")}
+                <BlueText text={t("portfolio.subtitle")} />
               </p>
               <p className="mt-3 text-sm sm:text-base font-semibold text-primary max-w-3xl mx-auto">
                 {t("portfolio.customNotice")}
@@ -168,7 +169,7 @@ export const PortfolioSection = () => {
                     {current.badge}
                   </span>
                   <h3 className="text-2xl md:text-3xl font-nunito font-extrabold text-white leading-tight">
-                    {current.title}
+                    <BlueText text={current.title} highlightClassName="text-sky-200" />
                   </h3>
                 </div>
               </div>

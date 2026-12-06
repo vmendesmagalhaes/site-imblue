@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { scrollToSection } from "@/lib/utils";
+import { BlueText } from "./BlueText";
 import heroImage from "@/assets/hero-port.jpg";
 import heroImageWebp from "@/assets/hero-port.webp";
 
@@ -31,7 +32,7 @@ export const Hero = () => {
       <div className="container mx-auto px-4 z-10 text-center pt-24 pb-16">
         <div className="max-w-4xl mx-auto space-y-6 md:space-y-8 animate-fade-in">
           <h1 className="text-fluid-h1 font-nunito font-extrabold text-primary-foreground leading-tight">
-            {t("hero.titlePrefix")}
+            <BlueText text={t("hero.titlePrefix")} highlightClassName="text-sky-200" />
             <span className="text-sky-200">{t("hero.titleHighlight")}</span>
           </h1>
 
