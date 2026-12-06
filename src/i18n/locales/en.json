@@ -79,7 +79,7 @@
       "connectsLabel": "What it connects",
       "connectsText": "Gates, barriers, turnstiles, road and rail scales, facial recognition, and license plate reading.",
       "autonomousLabel": "What it does autonomously",
-      "autonomousText": "Schedules loads (we built Brazil's first cargo scheduling system, with more experience in this than any other company in the country), facial recognition, reads plates with proprietary neural networks, triggers barriers and turnstiles, and logs weights autonomously.",
+      "autonomousText": "Schedules loads (we built Brazil's first cargo scheduling system, with more experience in this than any other company in the country), uses facial recognition, reads plates with proprietary neural networks, triggers barriers and turnstiles, and logs weights autonomously.",
       "painLabel": "What problem it solves",
       "painText": "Eliminates truck queues, gate bottlenecks, manual weighing errors, and shrinkage."
     },

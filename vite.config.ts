@@ -15,6 +15,14 @@ function syncLocalesToDist(): Plugin {
           fs.copyFileSync(path.join(srcDir, file), path.join(outDir, file));
         }
       }
+
+      // Generate physical /portfolio/index.html so direct access & refresh work on any host without .htaccess
+      const distIndex = path.resolve(__dirname, "./dist/index.html");
+      const portfolioDir = path.resolve(__dirname, "./dist/portfolio");
+      if (fs.existsSync(distIndex)) {
+        fs.mkdirSync(portfolioDir, { recursive: true });
+        fs.copyFileSync(distIndex, path.join(portfolioDir, "index.html"));
+      }
     },
   };
 }
